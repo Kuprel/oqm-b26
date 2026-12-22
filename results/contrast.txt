@@ -1,0 +1,7 @@
+d=10, 1176 bin pairs checked. X <= 185255699/100000000 < 21/10 <= X would be required.
+F_10 < 61/40
+d=11, 1176 bin pairs checked. X <= 8214703/4000000 < 2619/1250 <= X would be required.
+F_11 < 791/500
+d=12, 1176 bin pairs checked. X <= 51781617/25000000 < 643/300 <= X would be required.
+F_12 < 1643/1000
+For d=12 the probability interval is [2/25, 1643/20000).

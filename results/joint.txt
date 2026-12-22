@@ -1,0 +1,7 @@
+d=6: locked pair, F=1.000000000000, score=6.000000000000
+d=8: locked pair, F=1.333333333333, score=6.000000000000
+d=10: locked pair, F=1.500000000000, score=6.000000000000
+d=12: locked pair, F=1.600000000000, score=6.000000000000
+d=14: locked pair, F=1.666666666667, score=6.000000000000
+d=16: locked pair, F=1.714285714286, score=6.000000000000
+54 random complex planes and 6 rotated equality cases passed.

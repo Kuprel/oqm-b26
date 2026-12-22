@@ -1,0 +1,4 @@
+133 cuts passed the exact trace, eigenvector and eigenvalue checks.
+19524 signed matrix entries agreed with the sector formula.
+88560 exact odd-to-even coefficient checks passed.
+All 164 signed contraction identities and support bounds passed.

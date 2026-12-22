@@ -1,0 +1,3 @@
+285 complex Hodge and residual identities passed exactly.
+12 three-axis purity identities passed exactly.
+11 four-form contractions and 132 orbital identities passed exactly.

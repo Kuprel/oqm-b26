@@ -1,0 +1,3 @@
+d=9, 24 starts, largest sampled excess 1.11e-15, locked F=1.333333333
+d=11, 24 starts, largest sampled excess 1.221e-15, locked F=1.5
+d=13, 24 starts, largest sampled excess 1.221e-15, locked F=1.6

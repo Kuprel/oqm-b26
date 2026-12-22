@@ -1,0 +1,25 @@
+max 3,3,6  target 8/5  terms 12  residuals 0
+max 5,3,18  target 5/2  terms 25  residuals 0
+max 5,3,4  target 9/5  terms 25  residuals 0
+max 5,5,4  target 12/5  terms 46  residuals 0
+max 7,3,6  target 16/7  terms 38  residuals 0
+max 7,5,6  target 25/7  terms 80  residuals 0
+max 7,7,6  target 100/21  terms 122  residuals 0
+average 11,5,4  target 7/2  terms 148  degree zeros 37  residuals 0
+average 3,3,6  target 8/5  terms 12  residuals 0
+average 5,3,18  target 5/2  terms 25  residuals 0
+average 5,3,4  target 9/5  terms 25  residuals 0
+average 5,5,10  target 7/2  terms 46  residuals 0
+average 5,5,4  target 12/5  terms 46  residuals 0
+average 5,5,6  target 20/7  terms 46  residuals 0
+average 5,5,8  target 45/14  terms 46  residuals 0
+average 7,3,6  target 16/7  terms 38  residuals 0
+average 7,5,4  target 20/7  terms 80  degree zeros 3  residuals 0
+average 7,5,6  target 25/7  terms 80  residuals 0
+average 7,5,8  target 25/6  terms 80  residuals 0
+average 7,7,4  target 25/7  terms 122  degree zeros 3  residuals 0
+average 7,7,6  target 100/21  terms 122  residuals 0
+average 9,5,4  target 45/14  terms 114  degree zeros 13  residuals 0
+average 9,5,6  target 25/6  terms 114  degree zeros 3  residuals 0
+average 9,5,8  target 5  terms 114  residuals 0
+average 9,7,4  target 25/6  terms 192  degree zeros 13  residuals 0

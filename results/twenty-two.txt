@@ -1,0 +1,12 @@
+average 5,5,12  target 56/15  terms 46  residuals 0
+average 7,5,10  target 14/3  terms 80  residuals 0
+average 9,5,8  target 5  terms 114  residuals 0
+average 11,5,6  target 14/3  terms 148  degree zeros 13  residuals 0
+block (5, 5, 13)  independent coefficients 60  residuals 0
+block (5, 5, 4)  independent coefficients 37  residuals 0
+target 56/15  squares 76  comparisons 8  identities 12
+average 7,7,8  target 35/6  terms 122  residuals 0
+average 9,7,6  target 35/6  terms 192  degree zeros 3  residuals 0
+average 11,7,4  target 14/3  terms 262  degree zeros 37  residuals 0
+average 9,9,4  target 5  terms 266  degree zeros 13  residuals 0
+Verified all 9 cases for 22 orbitals.

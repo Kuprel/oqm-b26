@@ -1,0 +1,3 @@
+block (5, 5, 13)  independent coefficients 60  residuals 0
+block (5, 5, 4)  independent coefficients 37  residuals 0
+target 56/15  squares 76  comparisons 8  identities 12

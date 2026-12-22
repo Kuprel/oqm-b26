@@ -1,0 +1,9 @@
+degrees 9 3 4
+moments 1 1 27/5 216/13 24696/715 7056/143 7056/143 24696/715 216/13 27/5 1
+moments 2 1 6/5 12/5 0 0 0 0 0 0 0
+all three positive polynomials verified, F = 11/5 exceeds 15/7 by 2/35
+degrees 13 5 4
+moments 1 1 169/21 14534/399 40898/357 593021/2261 1014585/2261 188760/323 188760/323 1014585/2261 593021/2261 40898/357 14534/399 169/21 1
+moments 2 1 52/21 2834/399 2860/399 715/133 0 0 0 0 0 0 0 0 0
+all three positive polynomials verified, F = 510/133 exceeds 56/15 by 202/1995
+purity forced to 37/21 and self-energy would need to be at least 1144/285 and at most 216/55
