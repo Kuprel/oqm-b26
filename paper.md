@@ -5,16 +5,16 @@ For even particle and orbital counts we prove the sharp fermionic reduced densit
 ## Normalize before comparing eigenvalues
 
 Use $2m$ orbitals, $2n$ particles and a cut of size $0\leq K\leq2n$, with $n\leq m$. The determinant basis of the complex exterior algebra is orthonormal. Put $k=\lfloor K/2\rfloor$ and $e=K\bmod 2$. Define
-$$
+```math
 C(m,n,K)=
 \frac{\binom{n-e}{k}\binom{m-n+k}{k}}{\binom{m-e}{k}}.
-$$
+```
 The reduction used here has trace $\binom{2n}{K}$ for a normalized pure state. For a trace-one reduction divide all bounds by that binomial coefficient.
 
-For a $K$-form $x$ let $R_x$ be the adjoint of the map $y\mapsto x\wedge y$. In determinant coordinates the quadratic form of the reduction of a $2n$-form $z$ on the vector $x$ is $\|R_x z\|^2$. The upper-bound statement used in Lean is the homogeneous inequality
-$$
+For a $K$-form $x$ let $`R_x`$ be the adjoint of the map $y\mapsto x\wedge y$. In determinant coordinates the quadratic form of the reduction of a $2n$-form $z$ on the vector $x$ is $`\|R_x z\|^2`$. The upper-bound statement used in Lean is the homogeneous inequality
+```math
 \|R_x z\|^2\leq C(m,n,K)\|x\|^2\|z\|^2.
-$$
+```
 Sharpness means that some nonzero $x,z$ attain equality. The optimizing pair can depend on the cut.
 
 ## Ranges proved
@@ -49,32 +49,32 @@ For example at eight particles and fourteen orbitals the three-particle bound is
 
 ## Rotating the degrees
 
-Adjoint duality converts the upper bound to one on $\|x\wedge y\|^2$ for unit forms of degrees $p=K$ and $q=2n-K$. Write $r=2m-2n$ for the number of holes. Pairing with a unit $r$-form identifies the maximum with the largest squared absolute volume coefficient of $x\wedge y\wedge z'$. This quantity is invariant under permutations of $p,q,r$. The same symmetry is visible in the predicted value
-$$
+Adjoint duality converts the upper bound to one on $`\|x\wedge y\|^2`$ for unit forms of degrees $p=K$ and $q=2n-K$. Write $r=2m-2n$ for the number of holes. Pairing with a unit $r$-form identifies the maximum with the largest squared absolute volume coefficient of $x\wedge y\wedge z'$. This quantity is invariant under permutations of $p,q,r$. The same symmetry is visible in the predicted value
+```math
 Y(a,b,c)=\frac{(a+b)!(a+c)!(b+c)!}{a!b!c!(a+b+c)!}
-$$
+```
 at $a=\lfloor p/2\rfloor$, $b=\lfloor q/2\rfloor$, $c=\lfloor r/2\rfloor$. In particular two holes rotate to a degree-two input, where the two-particle inequality applies. Attaining examples come from the paired determinant construction with the appropriate unpaired labels for odd cuts. The project checks these examples in the full determinant coordinates.
 
 ## The eight-particle step
 
-The main odd cut has degrees $(3,5,2c)$ with $c=m-4$. Take a maximizing pair of unit forms $y,x$ of degrees three and five and put $F=\|y\wedge x\|^2$. The proposed upper bound is $3(c+1)/(c+3)$. With $a_i$ denoting annihilation at orbital $i$, set
-$$
+The main odd cut has degrees $(3,5,2c)$ with $c=m-4$. Take a maximizing pair of unit forms $y,x$ of degrees three and five and put $`F=\|y\wedge x\|^2`$. The proposed upper bound is $3(c+1)/(c+3)$. With $`a_i`$ denoting annihilation at orbital $i$, set
+```math
 T=\sum_i\|R_{a_i y}x\|^2,\qquad S=\sum_i\|y\wedge a_i y\|^2.
-$$
-Suppose $F$ exceeds the proposed bound. At a maximizing pair $R_yx=0$, since removing the component of $x$ in the image of multiplication by $y$ leaves the wedge unchanged by $y\wedge y=0$. The contraction identities and two comparison estimates in the proof then give
-$$
+```
+Suppose $F$ exceeds the proposed bound. At a maximizing pair $`R_yx=0`$, since removing the component of $x$ in the image of multiplication by $y$ leaves the wedge unchanged by $y\wedge y=0$. The contraction identities and two comparison estimates in the proof then give
+```math
 (c+2)(F-1)\leq cT,\qquad 2(2+c)T\leq2(c+2)S,
-$$
-$$
+```
+```math
 3(c+1)c^2 T\leq
 2(c+2)\big((c+1)^2(3-S+T)-(4c+3)F\big).
-$$
+```
 The first comparison uses the rotated degrees $(3,2c,5)$, so it can use the very same maximum $F$. The second uses $(3,3,2c+2)$, controlled by the six-particle result. The third inequality above is the centered estimate after subtracting the component with coefficient $F/(c+1)$. These estimates are proved in the contraction modules and `lean/Eight.lean`.
 
 Multiply the three inequalities by $3c(c+1)$, $(c+1)^2$ and $1$, respectively, and add. Both auxiliary sums cancel. The result is
-$$
+```math
 (3c+2)(c+2)\big((c+3)F-3(c+1)\big)\leq0,
-$$
+```
 a contradiction. Swapping the inputs gives cut five, and the odd-to-even step gives cut four. The smaller sides are covered by the low-degree bounds.
 
 ## The last case in fourteen orbitals
@@ -82,29 +82,29 @@ a contradiction. Swapping the inputs gives cut five, and the odd-to-even step gi
 The largest-ratio reduction in the project leaves a possible failure at degrees $(2b+1,2a+1,2c)$ with $2\leq a\leq b$ and $c\geq2$. If their sum is at most fourteen the only possibility is $(5,5,4)$. We describe the finite proof of the remaining estimate for unit five-forms $x,y$.
 
 Use three labelled copies of the one-particle space. For a three-by-three matrix $M$ define
-$$
+```math
 P(M)=\langle v,\Lambda(M\otimes I)v\rangle,\qquad
 v=x_0\wedge x_1\wedge y_2.
-$$
+```
 Here $\Lambda$ applies the linear map to each occupied mode. Two additional polynomials use the triples $(x,x,\star y)$ and $(x,y,\star x)$ with the conjugate-linear Hodge star. Scaling the rows and columns fixes the margins of the exponent tables in each polynomial. Put
-$$
+```math
 A(z)=\begin{pmatrix}1&1&0\\-z&1&0\\0&0&1\end{pmatrix},
 \qquad L=\begin{pmatrix}1&0&0\\0&1&1\\0&1&1\end{pmatrix}.
-$$
-For a maximizing pair, $G(z)=P(A(z))$ and $H(z)=P(A(z)L)$ obey $H=FG$ with $F=\|x\wedge y\|^2$. The coefficients of $G$ are nonnegative and its constant coefficient is one. Thus it suffices to prove
-$$
+```
+For a maximizing pair, $G(z)=P(A(z))$ and $H(z)=P(A(z)L)$ obey $H=FG$ with $`F=\|x\wedge y\|^2`$. The coefficients of $G$ are nonnegative and its constant coefficient is one. Thus it suffices to prove
+```math
 12\mathcal A(G)-5\mathcal A(H)\geq0,\qquad
 \mathcal A(G)=\sum_{j=0}^5\frac{[z^j]G}{\binom5j}.
-$$
+```
 
 ## What the certificate checks
 
 The integer certificate expresses a positive multiple of this linear functional as 46 nonnegative terms plus 184 vanishing relations. The positive terms are Gram tests on the three polynomials. For margins $u,v$ of size $j$, their building block is the symmetric tensor kernel
-$$
+```math
 K_j(u,v)=\sum_{T\mathbf1=u,\,T^{\mathsf T}\mathbf1=v}\frac{M^T}{T!},
 \qquad T!=\prod_{a,b}T_{ab}!.
-$$
-Removing one entry and summing over positions gives the recurrence for $jK_j$ from $K_{j-1}$. The tensor construction proves positivity of the resulting quadratic tests in the Fischer pairing. Particle-hole substitutions express all three coefficient arrays through the first one. The zero relations use transposition and the change of sign on exchanging the two equal odd-degree input copies.
+```
+Removing one entry and summing over positions gives the recurrence for $`jK_j`$ from $`K_{j-1}`$. The tensor construction proves positivity of the resulting quadratic tests in the Fischer pairing. Particle-hole substitutions express all three coefficient arrays through the first one. The zero relations use transposition and the change of sign on exchanging the two equal odd-degree input copies.
 
 To check coefficient lists exactly, the code packs integer coefficients in powers of $2^{1024}$ with a strict bound on the combined absolute contributions. A least differing index in two equal encodings would give a nonzero difference divisible by $2^{1024}$ and strictly smaller in absolute value. The certificate vectors, identities and bounds are included in Lean. The arithmetic is checked with `decide +kernel`.
 
@@ -114,7 +114,7 @@ The entry file states the eleven theorems. For the fourteen-orbital certificate 
 
 By the largest-ratio reduction a failure in eighteen orbitals would have degrees $(5,5,8)$, $(7,5,6)$, $(9,5,4)$ or $(7,7,4)$. In twenty orbitals the candidates are $(5,5,10)$, $(7,5,8)$, $(7,7,6)$, $(9,5,6)$, $(9,7,4)$ and $(11,5,4)$. The triples with second degree five are cases of the bounds for ten and twelve particles behind Theorem 7. Each of the other five has its own integer certificate of the kind described above, at its one size.
 
-The tests now pair tables of three rows for an input of any odd degree. Lean recomputes each test from its packed integer rows and checks that the tests, their particle-hole substitutions and some vanishing relations add up to a positive multiple of the sharp gap. With few holes, some corners of the substituted arrays cannot be filled by any table. Their values vanish, and the certificates may add multiples of them. These are the orbital degree identities of [COLOR.md](proofs/COLOR.md). The largest coefficients have about 700 bits, which is why digits of 1024 bits are used. Lean computes each large power of two as a power of $2^{1024}$, because its kernel evaluates $2^k$ quickly only for $k<2^{24}$.
+The tests now pair tables of three rows for an input of any odd degree. Lean recomputes each test from its packed integer rows and checks that the tests, their particle-hole substitutions and some vanishing relations add up to a positive multiple of the sharp gap. With few holes, some corners of the substituted arrays cannot be filled by any table. Their values vanish, and the certificates may add multiples of them. These are the orbital degree identities of [COLOR.md](proofs/COLOR.md). The largest coefficients have about 700 bits, which is why digits of 1024 bits are used. Lean computes each large power of two as a power of $2^{1024}$, because its kernel evaluates $2^k$ quickly only for $`k<2^{24}`$.
 
 The certificates are in the files `lean/NineFive*`, `lean/SevenSeven*`, `lean/NineSeven*` and `lean/ElevenFive*`. The theorems that use them are in `lean/FourteenBounds.lean`, `lean/NineSevenBounds.lean`, `lean/ElevenFiveBounds.lean`, `lean/Eighteen.lean` and `lean/Twenty.lean`.
 
