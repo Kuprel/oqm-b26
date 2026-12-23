@@ -43,8 +43,8 @@ open AllSizes
 theorem sharp_five_five (n : ℕ) : Sharp 5 5 (2*n+6) := by
   intro P Q S F h
   have size : 5+(2*n+6) = 11+2*n := by omega
-  have tq := h.toShape.transferQ
-  have ts := h.toShape.transferS (by decide)
+  have tq := h.toShape.transferQ (by decide)
+  have ts := h.toShape.transferS (by decide) (by decide)
   have bq := h.weightQ
   have bs := h.weightS
   rw [size] at tq ts bq bs

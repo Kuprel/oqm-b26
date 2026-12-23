@@ -23,14 +23,16 @@ namespace Packed
 
 set_option exponentiation.threshold 1024
 
-def bits := 512
+def bits := 1024
 def base : ℕ := 2^bits
 
 instance : Zero Packed := ⟨⟨0,0⟩⟩
 instance : Add Packed := ⟨fun x y => ⟨x.code+y.code,x.bound+y.bound⟩⟩
 instance : Neg Packed := ⟨fun x => ⟨-x.code,x.bound⟩⟩
 
-def term (i : ℕ) (z : ℤ) : Packed := ⟨z * ((2:ℕ) ^ (bits*i) : ℕ), z.natAbs⟩
+/-- The kernel raises the literal base to a small exponent quickly. It would
+unfold 2^(bits*i) one step at a time once the exponent exceeds 2^24. -/
+def term (i : ℕ) (z : ℤ) : Packed := ⟨z * (base ^ i : ℕ), z.natAbs⟩
 
 /-- The same coefficient sequence represents a real linear form and
 the integer substituted for it. -/
@@ -46,9 +48,8 @@ lemma term_rep (w : ℕ → ℝ) (i : ℕ) (z : ℤ) :
     Represents w (term i z) ((z : ℝ) * w i) := by
   refine ⟨Finsupp.single i z,?_,?_,?_⟩
   · rw [Finsupp.sum_single_index (zero_mul _)]
-    change z * (↑base : ℤ) ^ i = z * ↑((2:ℕ)^(bits*i))
-    rw [pow_mul, Nat.cast_pow]
-    rfl
+    change z * (↑base : ℤ) ^ i = z * ↑(base^i)
+    rw [Nat.cast_pow]
   · simp [Finsupp.sum_single_index]
   · intro j
     by_cases h : i = j <;> simp [h, term]

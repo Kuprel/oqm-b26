@@ -13,7 +13,7 @@ from pathlib import Path
 import json
 import sys
 
-# The hypotheses of B26.Color.SevenAverages in lean/OrbitalDegree.lean.
+# Lean proves these cases from its own certificates; the files here are an independent check.
 THROUGH_EIGHTEEN = {'5-5-4', '5-5-6', '7-5-4', '5-5-8', '7-5-6', '7-7-4', '9-5-4'}
 THROUGH_TWENTY = THROUGH_EIGHTEEN | {'5-5-10', '7-5-8', '7-7-6', '9-5-6', '9-7-4', '11-5-4'}
 

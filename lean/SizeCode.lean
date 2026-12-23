@@ -219,8 +219,8 @@ def fixedPair (a b : Tab) : Packed :=
       sumWith (·+·) 0 (tables a.w b.w) fun z =>
         Packed.term (x+y+z).number (mixT x y z : ℤ)
 
-lemma fixedPair_rep {P : Poly Three} {w : ℕ → ℝ} {f d : ℕ} (hw : Coordinates f d P w)
-    {a b : Tab} (ha : a.cols = fiveRow f d) (hb : b.cols = fiveRow f d) :
+lemma fixedPair_rep {P : Poly Three} {w : ℕ → ℝ} {f d : ℕ} (hw : Coordinates 5 f d P w)
+    {a b : Tab} (ha : a.cols = margins 5 f d) (hb : b.cols = margins 5 f d) :
     Packed.Represents w (fixedPair a b) (gramPair P a b) := by
   refine Packed.sumWith_rep fun x hx => Packed.sumWith_rep fun y hy =>
     Packed.sumWith_rep fun z hz => ?_

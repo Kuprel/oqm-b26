@@ -21,11 +21,11 @@ def Tab.changeCols (t : Tab) : Tab :=
 lemma Tab.flip_flip (t : Tab) : t.flip.flip = t := rfl
 lemma Tab.changeCols_twice (t : Tab) : t.changeCols.changeCols = t := rfl
 
-lemma flip_grid {f d : ℕ} {t : Tab} (h : t ∈ grid f d) : t.flip ∈ grid f d := by
+lemma flip_grid {p f d : ℕ} {t : Tab} (h : t ∈ grid p f d) : t.flip ∈ grid p f d := by
   obtain ⟨a,b⟩ := mem_tables.mp h
   exact mem_tables.mpr ⟨b,a⟩
 
-lemma changeCols_grid {d : ℕ} {t : Tab} (h : t ∈ grid 5 d) : t.changeCols ∈ grid 5 d := by
+lemma changeCols_grid {p d : ℕ} {t : Tab} (h : t ∈ grid p p d) : t.changeCols ∈ grid p p d := by
   obtain ⟨a,b⟩ := mem_tables.mp h
   have e : t.changeCols.rows = t.rows := by
     simp [Tab.rows, Tab.changeCols, Row.size, add_comm]
@@ -34,9 +34,9 @@ lemma changeCols_grid {d : ℕ} {t : Tab} (h : t ∈ grid 5 d) : t.changeCols �
 
 noncomputable section
 
-lemma reindex_grid {e d : ℕ} (f : Tab → ℂ) (g : Tab → Tab) (i : ∀ t, g (g t) = t)
-    (h : ∀ {t}, t ∈ grid e d → g t ∈ grid e d) :
-    ∑ t ∈ (grid e d).toFinset, f t = ∑ t ∈ (grid e d).toFinset, f (g t) := by
+lemma reindex_grid {p e d : ℕ} (f : Tab → ℂ) (g : Tab → Tab) (i : ∀ t, g (g t) = t)
+    (h : ∀ {t}, t ∈ grid p e d → g t ∈ grid p e d) :
+    ∑ t ∈ (grid p e d).toFinset, f t = ∑ t ∈ (grid p e d).toFinset, f (g t) := by
   apply sum_bij' (fun i _ => g i) (fun i _ => g i)
   · exact fun _ hi => List.mem_toFinset.mpr (h (List.mem_toFinset.mp hi))
   · exact fun _ hi => List.mem_toFinset.mpr (h (List.mem_toFinset.mp hi))
@@ -54,19 +54,19 @@ lemma Tab.power_cols (t : Tab) (A : Mat ℂ) :
   simp [Tab.power, Tab.changeCols, mm, s12, eye]
   ring
 
-variable {P Q S : Poly Three} {q r : ℕ}
+variable {P Q S : Poly Three} {p q r : ℕ}
 
-lemma Shape.expansion (h : Shape 5 q r P Q S) (A : Mat ℂ) :
-    evaluate A P = ∑ t ∈ (grid 5 q).toFinset, tabCoeff P t * t.power A :=
+lemma Shape.expansion (h : Shape p q r P Q S) (A : Mat ℂ) :
+    evaluate A P = ∑ t ∈ (grid p p q).toFinset, tabCoeff P t * t.power A :=
   h.weight.expansion _
 
 /-- A polynomial that is real on Hermitian matrices has symmetric coefficients. -/
-lemma Hermitian.flip_coeff {f d : ℕ} (hb : bidegree 5 f d P) (h : Hermitian P)
-    {t : Tab} (ht : t ∈ grid f d) : realCoeff P t.flip = realCoeff P t := by
-  have ex (A : Mat ℂ) : evaluate A P = ∑ t ∈ (grid f d).toFinset, tabCoeff P t * t.power A :=
+lemma Hermitian.flip_coeff {f d : ℕ} (hb : bidegree p f d P) (h : Hermitian P)
+    {t : Tab} (ht : t ∈ grid p f d) : realCoeff P t.flip = realCoeff P t := by
+  have ex (A : Mat ℂ) : evaluate A P = ∑ t ∈ (grid p f d).toFinset, tabCoeff P t * t.power A :=
     hb.expansion _
   have e : conj (tabCoeff P t.flip) = tabCoeff P t := by
-    refine table_unique (grid f d).toFinset (fun s => conj (tabCoeff P s.flip))
+    refine table_unique (grid p f d).toFinset (fun s => conj (tabCoeff P s.flip))
       (tabCoeff P) ?_ t (List.mem_toFinset.mpr ht)
     intro A
     have g := congrArg (starRingEnd ℂ) (h A)
@@ -74,20 +74,20 @@ lemma Hermitian.flip_coeff {f d : ℕ} (hb : bidegree 5 f d P) (h : Hermitian P)
     simpa only [map_sum, map_mul, Tab.power_adj, starRingEnd_self_apply] using g
   simpa only [tabCoeff, realCoeff, Complex.conj_re] using congrArg Complex.re e
 
-lemma Shape.flip_coeff (h : Shape 5 q r P Q S) {t : Tab} (ht : t ∈ grid 5 q) :
+lemma Shape.flip_coeff (h : Shape p q r P Q S) {t : Tab} (ht : t ∈ grid p p q) :
     realCoeff P t.flip = realCoeff P t :=
   Hermitian.flip_coeff h.weight h.realP ht
 
-lemma Shape.cols_coeff (h : Shape 5 q r P Q S) {t : Tab} (ht : t ∈ grid 5 q) :
+lemma Shape.cols_coeff (h : Shape p q r P Q S) (hp : Odd p) {t : Tab} (ht : t ∈ grid p p q) :
     realCoeff P t.changeCols = -realCoeff P t := by
   have e : tabCoeff P t.changeCols = -tabCoeff P t := by
-    refine table_unique (grid 5 q).toFinset (fun s => tabCoeff P s.changeCols)
+    refine table_unique (grid p p q).toFinset (fun s => tabCoeff P s.changeCols)
       (fun s => -tabCoeff P s) ?_ t (List.mem_toFinset.mpr ht)
     intro A
     have g := h.swap A
     rw [h.expansion, reindex_grid _ Tab.changeCols Tab.changeCols_twice changeCols_grid,
       h.expansion] at g
-    norm_num [Tab.power_cols, neg_mul, sum_neg_distrib] at g ⊢
+    simp only [Tab.power_cols, (hp.mul hp).neg_one_pow, neg_mul, one_mul, sum_neg_distrib] at g ⊢
     exact g
   simpa only [tabCoeff, realCoeff, Complex.neg_re] using congrArg Complex.re e
 
@@ -99,8 +99,8 @@ structure Relation where
   transpose : Bool
   coeff : ℤ
 
-def Relation.valid (r : Relation) : Bool := decide (r.tab.rows = fiveRow 5 5 ∧
-  r.tab.cols = fiveRow 5 5)
+def Relation.valid (r : Relation) : Bool := decide (r.tab.rows = margins 5 5 5 ∧
+  r.tab.cols = margins 5 5 5)
 
 def Relation.encode (r : Relation) : Packed :=
   Packed.term r.tab.number r.coeff +
@@ -110,14 +110,14 @@ def Relation.encode (r : Relation) : Packed :=
 def relationCode (l : List Relation) : Packed := sumWith (·+·) 0 l Relation.encode
 
 theorem relation_rep {l : List Relation} {w : ℕ → ℝ}
-    (h : Shape 5 5 r P Q S) (hw : Coordinates 5 5 P w) (hl : l.all Relation.valid = true) :
+    (h : Shape 5 5 r P Q S) (hw : Coordinates 5 5 5 P w) (hl : l.all Relation.valid = true) :
     Packed.Represents w (relationCode l) 0 := by
   have hz : sumWith (·+·) 0 l (fun _ => (0:ℝ)) = 0 := by
     rw [sumWith_add]
     simp
   rw [← hz]
   refine Packed.sumWith_rep fun r hr => ?_
-  have ht : r.tab ∈ grid 5 5 :=
+  have ht : r.tab ∈ grid 5 5 5 :=
     mem_tables.mpr (of_decide_eq_true ((List.all_eq_true.mp hl) r hr))
   unfold Relation.encode
   split
@@ -128,7 +128,7 @@ theorem relation_rep {l : List Relation} {w : ℕ → ℝ}
     exact a
   · have a := (Packed.term_rep w r.tab.number r.coeff).add
       (Packed.term_rep w r.tab.changeCols.number r.coeff)
-    rw [hw _ ht, hw _ (changeCols_grid ht), h.cols_coeff ht, mul_neg, add_neg_cancel] at a
+    rw [hw _ ht, hw _ (changeCols_grid ht), h.cols_coeff (by decide) ht, mul_neg, add_neg_cancel] at a
     exact a
 
 end B26.Color

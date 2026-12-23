@@ -49,8 +49,8 @@ lemma sum_flip (r s : Row) (f : Tab → ℝ) :
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
 /-- Exchanging the two tests transposes every table. -/
-lemma gramPair_symm {P : Poly Three} {f d : ℕ} (hb : bidegree 5 f d P) (h : Hermitian P)
-    {a b : Tab} (ha : a.cols = fiveRow f d) (hc : b.cols = fiveRow f d) :
+lemma gramPair_symm {P : Poly Three} {p f d : ℕ} (hb : bidegree p f d P) (h : Hermitian P)
+    {a b : Tab} (ha : a.cols = margins p f d) (hc : b.cols = margins p f d) :
     gramPair P a b = gramPair P b a := by
   have e : ∀ x ∈ tables b.u a.u, ∀ y ∈ tables b.v a.v, ∀ z ∈ tables b.w a.w,
       (mixN x.flip y.flip z.flip : ℝ) * realCoeff P (x.flip+y.flip+z.flip) =

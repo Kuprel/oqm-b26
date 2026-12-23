@@ -6,7 +6,9 @@ $$
 $$
 The [paired construction](../lean/SlaterWitness.lean) attains it. The upper bound holds for arbitrary complex states and extends to mixtures by linearity in the state.
 
-The proof is computer-assisted. The [Lean reduction](../lean/TwentyTwo.lean) proves the conclusion from eight averaged inequalities and one coupled inequality. Exact rational arithmetic outside Lean verifies their coefficients. Run the full arithmetic check from the project root with
+Lean proves this statement without hypotheses as `FermionBounds.sharp_through_twenty_two`, from its own certificates. The [paper](../paper.md#22-orbitals) describes that proof. This note gives a second proof with different certificates.
+
+The second proof is computer-assisted. A [Lean reduction](../lean/TwentyTwo.lean) proves the conclusion from eight averaged inequalities and one coupled inequality. Exact rational arithmetic outside Lean verifies their coefficients. Run the full arithmetic check from the project root with
 
 ```sh
 python3 -B -S scripts/check_twenty_two.py
@@ -30,7 +32,7 @@ A violation at any cut would give a [largest violating ratio](../lean/NoThree.le
 
 Each ordinary [averaged inequality](COLOR.md#a-single-weighted-inequality) excludes its triple even at the maximum of that cut alone. For $(13,5,4)$ the single-polynomial test is not enough. We use the two odd forms and the even hole state together. As shown below, that triple cannot give the largest violating ratio either. Consequently no violation exists.
 
-The [checker](../scripts/check_twenty_two.py) reconstructs each identity using the Python standard library. The kernel-checked result **TwentyTwo.sharp_through_twenty_two** also includes smaller dimensions using [the earlier certificates](COLOR.md#the-thirteen-cases-through-twenty-orbitals). The external inequalities remain explicit hypotheses in Lean.
+The [checker](../scripts/check_twenty_two.py) reconstructs each identity using the Python standard library. The kernel-checked result **TwentyTwo.sharp_through_twenty_two** also includes smaller dimensions through `FermionBounds.sharp_through_twenty`, which Lean proves without hypotheses. The nine inequalities in the table are explicit hypotheses of that theorem.
 
 ## The three inputs
 
@@ -110,7 +112,7 @@ More precisely, without assuming maximality over all cuts, leave the two terms i
 
 [ColorCorner.lean](../lean/ColorCorner.lean) proves the two-polynomial matching argument for arbitrary degrees. For the normalized complement it uses $*(x\wedge y)$, which differs from $*(y\wedge x)$ only by a sign. The matrix `corner t` has first column $(1+t,t,t)$ and all other entries equal to one. A table with $N_{00}=m$ contributes $(1+t)^m t^{5-m}$, with coefficient $\binom{m}{5-k}$ at $t^k$. This gives the same functional as (4), including $t=0$. The theorem `Maximizes.linked` supplies the two triples of positive polynomials, the common self moments and the two matched evaluations.
 
-The complete proof still uses written identifications of ordinary moments with marginal overlaps, the contraction-mode calculation and the independent rational checks. The hypotheses of [the Lean reduction](../lean/TwentyTwo.lean) make this boundary explicit.
+This second proof uses written identifications of ordinary moments with marginal overlaps, the contraction-mode calculation and the independent rational checks. The hypotheses of [the Lean reduction](../lean/TwentyTwo.lean) make this boundary explicit.
 
 ## Simultaneous contractions
 

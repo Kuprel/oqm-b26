@@ -23,10 +23,10 @@ theorem total_check : agrees total (gapCode scale) = true := by
   decide +kernel
 
 lemma total_positive {P Q S : Poly Three} {w : ℕ → ℝ}
-    (h : Shape 5 5 4 P Q S) (hw : Coordinates 5 5 P w) : PositiveCode w total := by
-  have hq := transferred_positive hw h.transferQ (fun _ hu => qPositive h.posQ hu)
+    (h : Shape 5 5 4 P Q S) (hw : Coordinates 5 5 5 P w) : PositiveCode w total := by
+  have hq := transferred_positive hw (h.transferQ (by decide)) (fun _ hu => qPositive h.posQ hu)
     qArrayValid qArrayChecked
-  have hs := transferred_positive hw (h.transferS (by decide)) (fun _ hu => sPositive h.posS hu)
+  have hs := transferred_positive hw (h.transferS (by decide) (by decide)) (fun _ hu => sPositive h.posS hu)
     sArrayValid sArrayChecked
   rw [qArrayMoved] at hq
   rw [sArrayMoved] at hs
@@ -40,7 +40,7 @@ open FourHoles
 
 theorem average_five_four : AverageBound 5 5 4 := by
   intro P Q S c d h hc hd
-  obtain ⟨w,hw⟩ := coordinates_exist 5 5 P
+  obtain ⟨w,hw⟩ := coordinates_exist 5 5 5 P
   exact gap_le h hw hc hd (n := scale) (by decide) (total_positive h hw) total_check
 
 variable {ι : Type} [LinearOrder ι] [Fintype ι] {m n K : ℕ}

@@ -1,0 +1,15 @@
+import SevenSevenSixTestQ3
+
+/-!
+# Positivity of the generated matrices
+-/
+
+namespace B26.Color.SevenSevenSix
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 80000000
+
+theorem qTest3Valid : qTest3.valid 1 = true ∧ qTest3.shaped 7 7 13 = true := by
+  constructor <;> decide +kernel
+
+end B26.Color.SevenSevenSix

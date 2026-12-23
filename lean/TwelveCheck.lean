@@ -40,8 +40,8 @@ theorem sharp_five_seven (n : ℕ) : Sharp 5 7 (2*n+4) := by
   intro P Q S F h
   have sq : 5+(2*n+4) = 9+2*n := by omega
   have ss : 7+(2*n+4) = 11+2*n := by omega
-  have tq := h.toShape.transferQ
-  have ts := h.toShape.transferS (by decide)
+  have tq := h.toShape.transferQ (by decide)
+  have ts := h.toShape.transferS (by decide) (by decide)
   have bq := h.weightQ
   have bs := h.weightS
   rw [sq] at tq bq

@@ -138,10 +138,10 @@ For each row the identity has the following meaning. The difference $Y\operatorn
 
 The verification has two parts.
 
-* Lean proves the orbital degree bound and the implication [through_eighteen_of_averages](../lean/OrbitalDegree.lean) from the first seven polynomial inequalities to all physical upper bounds through eighteen orbitals. The [first case](../paper.md#the-last-case-in-fourteen-orbitals) also has an independent proof in Lean. The [implication through twenty orbitals](../lean/Twenty.lean) takes the remaining twelve rows as the explicit hypothesis `TwelveAverages`.
+* Lean proves the orbital degree bound. It proves every physical bound through twenty orbitals from [its own certificates](../paper.md#eighteen-and-twenty-orbitals), so this table is an independent check there.
 * The [rational checker](../scripts/verify_color.py) expands and verifies the coefficient identities for this table outside Lean. Run `python3 -S scripts/verify_color.py` to check every file, including the presence of all thirteen required averaged certificates.
 
-As averaged inequalities, twelve rows still require external arithmetic verification. The physical bounds for the rows $(5,5,r)$ and $(7,5,r)$ have a [separate proof in Lean](TWELVE.md), so [every case through sixteen orbitals](../lean/Sixteen.lean) is proved in Lean. The finite list gives no general construction for larger dimensions.
+As averaged inequalities, these rows are checked outside Lean. The physical bounds for the rows $(5,5,r)$ and $(7,5,r)$ have a [separate proof in Lean](TWELVE.md), and [every case through twenty orbitals](../lean/Twenty.lean) is proved in Lean. The finite list gives no general construction for larger dimensions.
 
 ## Families with unboundedly many holes
 

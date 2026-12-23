@@ -23,7 +23,7 @@ def Tab.dropLast (t : Tab) : Tab := ⟨t.u,t.v,⟨t.w.a,t.w.b,0⟩⟩
     (t.growLast n).cornerSize = t.cornerSize := rfl
 @[simp] lemma Tab.growLast_binom (n : ℕ) (t s : Tab) : t.binom (s.growLast n) = t.binom s := rfl
 
-lemma Tab.mem_grid {t : Tab} {f d : ℕ} : t ∈ grid f d ↔
+lemma Tab.mem_grid {t : Tab} {f d : ℕ} : t ∈ grid 5 f d ↔
     (t.u.a+t.u.b+t.u.c = 5 ∧ t.v.a+t.v.b+t.v.c = f ∧ t.w.a+t.w.b+t.w.c = d) ∧
     (t.u.a+t.v.a+t.w.a = 5 ∧ t.u.b+t.v.b+t.w.b = f ∧ t.u.c+t.v.c+t.w.c = d) := by
   rw [grid, mem_tables]
@@ -34,13 +34,13 @@ lemma Tab.mem_grid {t : Tab} {f d : ℕ} : t ∈ grid f d ↔
   · rintro ⟨⟨a,b,c⟩,⟨d,e,f⟩⟩
     exact ⟨Row.ext a b c, Row.ext d e f⟩
 
-lemma Tab.growLast_grid {t : Tab} {f d : ℕ} (h : t ∈ grid f d) (n : ℕ) :
-    t.growLast n ∈ grid f (d+n) := by
+lemma Tab.growLast_grid {t : Tab} {f d : ℕ} (h : t ∈ grid 5 f d) (n : ℕ) :
+    t.growLast n ∈ grid 5 f (d+n) := by
   rw [mem_grid] at h ⊢
   simp only [growLast]
   omega
 
-lemma Tab.number_small {t : Tab} {f d : ℕ} (hf : f ≤ 7) (h : t ∈ grid f d) :
+lemma Tab.number_small {t : Tab} {f d : ℕ} (hf : f ≤ 7) (h : t ∈ grid 5 f d) :
     t.number < 756 := by
   have r := (mem_tables.mp h).1
   have a := t.u.number_bound
@@ -49,6 +49,7 @@ lemma Tab.number_small {t : Tab} {f d : ℕ} (hf : f ≤ 7) (h : t ∈ grid f d)
   rw [show t.v.size = f from congrArg Row.b r] at b
   have c : (f+1)*(f+2) ≤ 8*9 := Nat.mul_le_mul (by omega) (by omega)
   unfold number
+  rw [show t.u.size = 5 from congrArg Row.a r]
   omega
 
 lemma mixN_fac (x y z : Tab) :
@@ -146,10 +147,10 @@ def growPair (e : ℤ) (a b : Tab) : Packed :=
 
 /-- Conditions on the test at the smallest size. -/
 def growable (f d : ℕ) (a : Tab) : Bool :=
-  decide (a.cols = fiveRow f d ∧ a.u.a+a.u.b ≤ 8 ∧ 8 ≤ a.u.c ∧ a.v.c+a.w.c ≤ 1)
+  decide (a.cols = margins 5 f d ∧ a.u.a+a.u.b ≤ 8 ∧ 8 ≤ a.u.c ∧ a.v.c+a.w.c ≤ 1)
 
 lemma growable_cols {f d : ℕ} {a : Tab} (h : growable f d a = true) {n : ℕ} :
-    (a.growTop n).cols = fiveRow f (d+n) := by
+    (a.growTop n).cols = margins 5 f (d+n) := by
   obtain ⟨c,_,_⟩ := of_decide_eq_true h
   have e : a.u.c+a.v.c+a.w.c = d := congrArg Row.c c
   have f : a.u.a+a.v.a+a.w.a = 5 := congrArg Row.a c
@@ -158,7 +159,7 @@ lemma growable_cols {f d : ℕ} {a : Tab} (h : growable f d a = true) {n : ℕ} 
     (by change a.u.c+n+a.v.c+a.w.c = d+n; omega)
 
 theorem growPair_rep {P : Poly Three} {w : ℕ → ℝ} {n f d : ℕ} {e : ℤ} (he : (d:ℤ) = 5+f+e)
-    (hw : Coordinates f (d+2*n) P w) (hs : Packed.Steps n w) {a b : Tab}
+    (hw : Coordinates 5 f (d+2*n) P w) (hs : Packed.Steps n w) {a b : Tab}
     (ha : growable f d a = true) (hb : growable f d b = true) (hab : a.rows = b.rows) :
     Packed.Represents w (growPair e a b)
       (gramPair P (a.growTop (2*n)) (b.growTop (2*n))) := by

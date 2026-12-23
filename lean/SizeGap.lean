@@ -20,7 +20,7 @@ def gapTerm (U V : Coef) (α : List Coef) (t : Tab) : Coef :=
     (Coef.plus (Coef.smul (FourHoles.separate t) U) (Coef.smul (-FourHoles.merged t) V))
 
 def gapCode (q : ℕ) (U V : Coef) (α : List Coef) : Packed :=
-  sumWith (·+·) 0 (grid 5 q) fun t => Packed.scale (gapTerm U V α t) (Packed.term t.number 1)
+  sumWith (·+·) 0 (grid 5 5 q) fun t => Packed.scale (gapTerm U V α t) (Packed.term t.number 1)
 
 def multipliers (α : List Coef) : Bool :=
   (α.all fun p => p.all fun z => decide (0 ≤ z)) && decide (0 < (α.getD 0 []).getD 0 0)
@@ -33,13 +33,13 @@ def relation (r : Tab × Bool × Coef) : Packed :=
 def relations (l : List (Tab × Bool × Coef)) : Packed := sumWith (·+·) 0 l relation
 
 def moved (q : ℕ) (g : Tab → Tab) (l : Combination) : Packed :=
-  sumWith (·+·) 0 l fun s => Packed.scale s.2 (sumWith (·+·) 0 (grid 5 q) (transferTerm g s.1 1))
+  sumWith (·+·) 0 l fun s => Packed.scale s.2 (sumWith (·+·) 0 (grid 5 5 q) (transferTerm g s.1 1))
 
 def inGrid (f d : ℕ) (l : List Tab) : Bool :=
-  l.all fun s => decide (s.rows = fiveRow f d ∧ s.cols = fiveRow f d)
+  l.all fun s => decide (s.rows = margins 5 f d ∧ s.cols = margins 5 f d)
 
 def fixedTests (q : ℕ) (l : List Test) : Bool :=
-  l.all fun a => a.valid && a.tabs.all fun u => decide (u.cols = fiveRow 5 q ∧ u.rows = a.slots)
+  l.all fun a => a.valid && a.tabs.all fun u => decide (u.cols = margins 5 5 q ∧ u.rows = a.slots)
 
 def growTests (f d : ℕ) (l : List Test) : Bool :=
   l.all fun a => a.valid && a.tabs.all fun u => growable f d u && decide (u.rows = a.slots)
@@ -49,13 +49,13 @@ variable {P Q S : Poly Three} {w c : ℕ → ℝ} {n f d q r : ℕ} {F : ℝ} {l
   {a : List Test} {g : Tab → Tab}
 
 lemma inGrid_mem {l : List Tab} (h : inGrid f d l = true) {s : Tab} (hs : s ∈ l) :
-    s ∈ grid f d :=
+    s ∈ grid 5 f d :=
   mem_tables.mpr (of_decide_eq_true (List.all_eq_true.mp h s hs))
 
 def value (P : Poly Three) (m n : ℕ) (l : Combination) : ℝ :=
   sumWith (·+·) 0 l fun s => Coef.at' n s.2 * realCoeff P (s.1.growLast m)
 
-lemma combination_rep {m : ℕ} (hw : Coordinates f (d+m) P w) (hs : Packed.Steps n w)
+lemma combination_rep {m : ℕ} (hw : Coordinates 5 f (d+m) P w) (hs : Packed.Steps n w)
     (hl : inGrid f d (l.map Prod.fst) = true) :
     Packed.Represents w l.encode (value P m n l) := by
   refine Packed.sumWith_rep fun s hm => ?_
@@ -77,8 +77,8 @@ lemma agrees_nonneg {p q : Packed} {x : ℝ} (hp : PositiveCode w p)
   exact hy.trans (le_of_eq (e.eq hq h.1 h.2))
 
 lemma coordinates_steps (hf : f ≤ 7) (d : ℕ) (P : Poly Three) (t : ℝ) :
-    ∃ w, Coordinates f d P w ∧ Packed.Steps t w := by
-  obtain ⟨u,hu⟩ := coordinates_exist f d P
+    ∃ w, Coordinates 5 f d P w ∧ Packed.Steps t w := by
+  obtain ⟨u,hu⟩ := coordinates_exist 5 f d P
   obtain ⟨w,hs,hw⟩ := Packed.steps_exist t u
   exact ⟨w,fun t ht => (hw _ (Tab.number_small hf ht)).trans (hu t ht),hs⟩
 
@@ -96,7 +96,7 @@ theorem fixed_nonneg (hp : Positive P) (hb : bidegree 5 5 q P) (hr : Hermitian P
     fun u hu v hv => fixedPair_rep hw (hi.2 u hu).1 (hi.2 v hv).1)
 
 lemma grow_rows {e : ℤ} (he : (d:ℤ) = 5+f+e) (hp : Positive P)
-    (hb : bidegree 5 f (d+2*n) P) (hr : Hermitian P) (hw : Coordinates f (d+2*n) P w)
+    (hb : bidegree 5 f (d+2*n) P) (hr : Hermitian P) (hw : Coordinates 5 f (d+2*n) P w)
     (hs : Packed.Steps n w) (ha : growTests f d a = true) {i : Test} (hi : i ∈ a) :
     ∃ r : ℕ → ℝ, 0 ≤ ∑ j ∈ range i.tabs.length, r j ∧
       ∀ j < i.tabs.length, Packed.Represents w (i.row (growPair e) j) (r j) := by
@@ -157,12 +157,12 @@ theorem parts_nonneg {e : ℤ} (hf : f ≤ 7) (he : (d:ℤ) = 5+f+e) (hp : Posit
   have v := combination_rep hw hs g
   rwa [← u.eq v c.1 c.2] at v
 
-lemma moved_rep (hw : Coordinates 5 q P w) (hs : Packed.Steps n w) {m : ℕ}
-    (h : Transferred q f (d+m) P Q g) (hl : inGrid f d (l.map Prod.fst) = true) :
+lemma moved_rep (hw : Coordinates 5 5 q P w) (hs : Packed.Steps n w) {m : ℕ}
+    (h : Transferred 5 q f (d+m) P Q g) (hl : inGrid f d (l.map Prod.fst) = true) :
     Packed.Represents w (moved q g l) (value Q m n l) := by
   refine Packed.sumWith_rep fun s hm => Packed.Represents.scale hs s.2 ?_
   have hg := Tab.growLast_grid (inGrid_mem hl (List.mem_map_of_mem hm)) m
-  rw [h _ hg, mul_sum, List.sum_toFinset _ (show (grid 5 q).Nodup from tables_nodup ..),
+  rw [h _ hg, mul_sum, List.sum_toFinset _ (show (grid 5 5 q).Nodup from tables_nodup ..),
     ← sumWith_add]
   refine Packed.sumWith_rep fun t ht => ?_
   have e := transferTerm_rep w g s.1 1 t
@@ -172,7 +172,7 @@ lemma moved_rep (hw : Coordinates 5 q P w) (hs : Packed.Steps n w) {m : ℕ}
   push_cast
   ring
 
-lemma relations_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 q P w)
+lemma relations_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 5 q P w)
     (hs : Packed.Steps n w) {l : List (Tab × Bool × Coef)}
     (hl : inGrid 5 q (l.map Prod.fst) = true) : Packed.Represents w (relations l) 0 := by
   have z : sumWith (·+·) 0 l (fun _ => (0:ℝ)) = 0 := by rw [sumWith_add]; simp
@@ -187,19 +187,19 @@ lemma relations_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 q P w)
     rw [hw _ ht, hw _ (flip_grid ht), h.flip_coeff ht] at b
     simpa using b
   · have b := a.add (Packed.term_rep w s.1.changeCols.number 1)
-    rw [hw _ ht, hw _ (changeCols_grid ht), h.cols_coeff ht] at b
+    rw [hw _ ht, hw _ (changeCols_grid ht), h.cols_coeff (by decide) ht] at b
     simpa using b
 
-lemma gap_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 q P w)
+lemma gap_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 5 q P w)
     (hs : Packed.Steps n w) (hc : Moments 5 P c) (hd : MergedMoments 5 P (fun k => F * c k))
     (U V : Coef) (α : List Coef) :
     Packed.Represents w (gapCode q U V α) (∑ k ∈ range 6, Coef.at' n (α.getD k []) * c k *
       (Coef.at' n U - Coef.at' n V * F)) := by
   have e : ∑ k ∈ range 6, Coef.at' n (α.getD k []) * c k * (Coef.at' n U - Coef.at' n V * F) =
-      ∑ t ∈ (grid 5 q).toFinset, Coef.at' n (gapTerm U V α t) * realCoeff P t := by
+      ∑ t ∈ (grid 5 5 q).toFinset, Coef.at' n (gapTerm U V α t) * realCoeff P t := by
     have s1 : ∀ k ∈ range 6, Coef.at' n (α.getD k []) * c k *
         (Coef.at' n U - Coef.at' n V * F) =
-        ∑ t ∈ (grid 5 q).toFinset, if k = t.v.a then
+        ∑ t ∈ (grid 5 5 q).toFinset, if k = t.v.a then
           Coef.at' n (gapTerm U V α t) * realCoeff P t else 0 := by
       intro k hk
       have u := FourHoles.coeff_moment h probe FourHoles.separate
@@ -222,7 +222,7 @@ lemma gap_rep (h : Shape 5 q r P Q S) (hw : Coordinates 5 q P w)
     refine sum_congr rfl fun t ht => ?_
     have hv := (Tab.mem_grid.mp (List.mem_toFinset.mp ht)).1.2.1
     rw [sum_ite_eq', if_pos (mem_range.mpr (by omega))]
-  rw [e, List.sum_toFinset _ (show (grid 5 q).Nodup from tables_nodup ..), ← sumWith_add]
+  rw [e, List.sum_toFinset _ (show (grid 5 5 q).Nodup from tables_nodup ..), ← sumWith_add]
   refine Packed.sumWith_rep fun t ht => ?_
   have k := (Packed.term_rep w t.number 1).scale hs (gapTerm U V α t)
   rwa [hw _ ht, Int.cast_one, one_mul] at k
@@ -257,7 +257,7 @@ lemma multipliers_pos {α : List Coef} (h : multipliers α = true) :
 
 /-- Write a nonnegative sum over the complemented polynomial in terms of
 the coefficients of the original one. -/
-theorem moved_nonneg {m : ℕ} (h : Transferred q f (d+m) P Q g) {l' : Combination}
+theorem moved_nonneg {m : ℕ} (h : Transferred 5 q f (d+m) P Q g) {l' : Combination}
     (hl : inGrid f d (l.map Prod.fst) = true) (hl' : inGrid 5 q (l'.map Prod.fst) = true)
     (hv : 0 ≤ value Q m n l) (he : agrees (moved q g l) l'.encode = true) :
     0 ≤ value P 0 n l' := by
@@ -266,7 +266,7 @@ theorem moved_nonneg {m : ℕ} (h : Transferred q f (d+m) P Q g) {l' : Combinati
 
 def total (l : List Combination) : Packed := sumWith (·+·) 0 l Combination.encode
 
-lemma total_positive (hw : Coordinates 5 q P w) (st : Packed.Steps n w) {l : List Combination}
+lemma total_positive (hw : Coordinates 5 5 q P w) (st : Packed.Steps n w) {l : List Combination}
     (hl : ∀ p ∈ l, inGrid 5 q (p.map Prod.fst) = true ∧ 0 ≤ value P 0 n p) :
     PositiveCode w (total l) := by
   induction l with

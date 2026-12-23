@@ -56,8 +56,8 @@ def cornerCoeff (s : Tab) (F : ℂ → ℂ → ℂ → ℂ → ℂ) : ℂ :=
   extract s.u.a fun a => extract s.u.b fun b =>
     extract s.v.a fun c => extract s.v.b fun d => F a b c d
 
-lemma corner_plain {s : Tab} {e m : ℕ} (hs : s ∈ grid e m) (f : Tab → ℂ) :
-    cornerCoeff s (fun a b c d => ∑ t ∈ (grid e m).toFinset,
+lemma corner_plain {s : Tab} {p e m : ℕ} (hs : s ∈ grid p e m) (f : Tab → ℂ) :
+    cornerCoeff s (fun a b c d => ∑ t ∈ (grid p e m).toFinset,
       f t * a ^ t.u.a * b ^ t.u.b * c ^ t.v.a * d ^ t.v.b) = f s := by
   simp only [cornerCoeff, extract_sum, ← mul_assoc]
   rw [sum_eq_single_of_mem s (List.mem_toFinset.mpr hs)]
@@ -91,13 +91,14 @@ lemma chart_plain (t : Tab) (a b c d : ℂ) :
   simp [chart, Tab.power, Tab.cornerSize, neg_pow a, neg_pow b, neg_pow c, neg_pow d, pow_add]
   ring
 
-lemma chart_pivot {t : Tab} {f : ℕ} (hf : Odd f) (hc : t.cols.a = 5) (hd : t.cols.b = f)
+lemma chart_pivot {t : Tab} {p f : ℕ} (hp : Odd p) (hf : Odd f) (hc : t.cols.a = p)
+    (hd : t.cols.b = f)
     (a b c d : ℂ) :
     t.power (pivot (chart a b c d)) =
       (a+1) ^ t.u.a * (b+1) ^ t.u.b * (c+1) ^ t.v.a * (d+1) ^ t.v.b := by
   have h : (-1:ℂ) ^ (t.u.a+t.v.a+t.w.a) * (-1:ℂ) ^ (t.u.b+t.v.b+t.w.b) = 1 := by
     change (-1:ℂ) ^ t.cols.a * (-1:ℂ) ^ t.cols.b = 1
-    rw [hc,hd,hf.neg_one_pow]
+    rw [hc,hd,hp.neg_one_pow,hf.neg_one_pow]
     norm_num
   simp only [pow_add] at h
   have key (x : ℂ) (n : ℕ) : (-x-1)^n = (-1)^n * (x+1)^n := by
@@ -113,34 +114,35 @@ lemma power_rotate (t : Tab) (M : Mat ℂ) : t.power (rotate M) = t.rot.power M 
   simp [Tab.power, Tab.rot, rotate, mm, adj, s23, eye]
   ring
 
-lemma chart_extract {s : Tab} {P : Poly Three} {f m : ℕ}
-    (hs : s ∈ grid f m) (hp : bidegree 5 f m P) :
+lemma chart_extract {s : Tab} {P : Poly Three} {p f m : ℕ}
+    (hs : s ∈ grid p f m) (hp : bidegree p f m P) :
     cornerCoeff s (fun a b c d => evaluate (chart a b c d) P) =
       tabCoeff P s * (-1:ℂ)^s.cornerSize := by
   simp only [hp.expansion, chart_plain, ← mul_assoc]
   exact corner_plain hs (fun t => tabCoeff P t * (-1:ℂ)^t.cornerSize)
 
-lemma pivot_extract {P Q : Poly Three} {q f m : ℕ} (hf : Odd f) (hq : bidegree 5 f m Q)
-    (g : Tab → Tab) (hg : ∀ t ∈ grid 5 q, (g t).cols.a = 5 ∧ (g t).cols.b = f)
+lemma pivot_extract {P Q : Poly Three} {p q f m : ℕ} (hp : Odd p) (hf : Odd f)
+    (hq : bidegree p f m Q) (g : Tab → Tab)
+    (hg : ∀ t ∈ grid p p q, (g t).cols.a = p ∧ (g t).cols.b = f)
     (h : ∀ A : Mat ℂ, A 2 2 = 1 → evaluate A Q =
-      ∑ t ∈ (grid 5 q).toFinset, tabCoeff P t * (g t).power (pivot A))
-    {s : Tab} (hs : s ∈ grid f m) :
+      ∑ t ∈ (grid p p q).toFinset, tabCoeff P t * (g t).power (pivot A))
+    {s : Tab} (hs : s ∈ grid p f m) :
     realCoeff Q s = ((-1:ℝ)^s.cornerSize) *
-      ∑ t ∈ (grid 5 q).toFinset, ((g t).binom s : ℝ) * realCoeff P t := by
+      ∑ t ∈ (grid p p q).toFinset, ((g t).binom s : ℝ) * realCoeff P t := by
   have e : (fun a b c d => evaluate (chart a b c d) Q) =
-      fun a b c d => ∑ t ∈ (grid 5 q).toFinset, tabCoeff P t *
+      fun a b c d => ∑ t ∈ (grid p p q).toFinset, tabCoeff P t *
         (a+1) ^ (g t).u.a * (b+1) ^ (g t).u.b *
         (c+1) ^ (g t).v.a * (d+1) ^ (g t).v.b := by
     funext a b c d
     rw [h _ (by simp [chart])]
     refine sum_congr rfl fun t ht => ?_
     obtain ⟨c₁,c₂⟩ := hg t (List.mem_toFinset.mp ht)
-    rw [chart_pivot hf c₁ c₂]
+    rw [chart_pivot hp hf c₁ c₂]
     ring
   have e' := congrArg (cornerCoeff s) e
   rw [chart_extract hs hq, corner_shift] at e'
   have aux : tabCoeff Q s = (-1:ℂ)^s.cornerSize *
-      ∑ t ∈ (grid 5 q).toFinset, ((g t).binom s : ℂ) * tabCoeff P t := by
+      ∑ t ∈ (grid p p q).toFinset, ((g t).binom s : ℂ) * tabCoeff P t := by
     rw [← e', mul_left_comm, ← mul_pow, neg_one_mul, neg_neg, one_pow, mul_one]
   have hsign : (-1:ℂ)^s.cornerSize = ((-1:ℝ)^s.cornerSize : ℝ) := by push_cast; rfl
   rw [hsign] at aux

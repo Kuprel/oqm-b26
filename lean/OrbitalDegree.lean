@@ -99,35 +99,5 @@ theorem OrbitalAverage.exclude (h : OrbitalAverage p q r)
   rw [w.nx,w.ny,mul_one,mul_one,w.sharp] at g
   exact (not_lt_of_ge g) (lt_mul_of_one_lt_left (factor_pos ..) w.large)
 
-/-- The finite list of polynomial inequalities required through
-eighteen orbitals. The rational files are checked separately. -/
-structure SevenAverages : Prop where
-  a554 : OrbitalAverage 5 5 4
-  a556 : OrbitalAverage 5 5 6
-  a754 : OrbitalAverage 7 5 4
-  a558 : OrbitalAverage 5 5 8
-  a756 : OrbitalAverage 7 5 6
-  a774 : OrbitalAverage 7 7 4
-  a954 : OrbitalAverage 9 5 4
-
-theorem through_eighteen_of_averages (A : SevenAverages)
-    (hd : Fintype.card ι = 2*m) (hm : m ≤ 9) (hn : n ≤ m) (hk : K ≤ 2*n) :
-    DensityBound ι (2*n) K (catalogue m n K) := by
-  apply all_of_five hd hn hk
-  intro a b c ha hab hc x y D w
-  have hw := w.dim
-  have cases : (a=2 ∧ b=2 ∧ c=2) ∨ (a=2 ∧ b=2 ∧ c=3) ∨ (a=2 ∧ b=3 ∧ c=2) ∨
-      (a=2 ∧ b=2 ∧ c=4) ∨ (a=2 ∧ b=3 ∧ c=3) ∨ (a=3 ∧ b=3 ∧ c=2) ∨
-      (a=2 ∧ b=4 ∧ c=2) := by omega
-  rcases cases with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|
-    ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
-  · exact A.a554.exclude w
-  · exact A.a556.exclude w
-  · exact A.a754.exclude w
-  · exact A.a558.exclude w
-  · exact A.a756.exclude w
-  · exact A.a774.exclude w
-  · exact A.a954.exclude w
-
 end
 end B26.Color

@@ -1,4 +1,5 @@
 import Twenty
+import OrbitalDegree
 import Coupled
 
 /-!
@@ -74,7 +75,7 @@ theorem all_of_certificates {n K : ℕ} (A : Averages) (B : CoupledEstimate ι)
   obtain ⟨rfl,rfl⟩ : b=4 ∧ c=2 := by omega
   exact A.a994.exclude h
 
-theorem sharp_through_twenty_two {m n K : ℕ} (prev : TwelveAverages)
+theorem sharp_through_twenty_two {m n K : ℕ}
     (A : Averages) (B : Fintype.card ι = 22 → CoupledEstimate ι)
     (he : Fintype.card ι = 2*m) (hm : m ≤ 11) (hn : n ≤ m) (hk : K ≤ 2*n) :
     DensityBound ι (2*n) K (catalogue m n K) ∧
@@ -82,7 +83,7 @@ theorem sharp_through_twenty_two {m n K : ℕ} (prev : TwelveAverages)
       rayleigh x z = catalogue m n K * Fock.sq x * Fock.sq z := by
   refine ⟨?_, slater_attained he hn hk⟩
   by_cases h : m ≤ 10
-  · exact through_twenty_of_averages prev he h hn hk
+  · exact all_through_twenty he h hn hk
   obtain rfl : m = 11 := by omega
   exact all_of_certificates A (B he) he hn hk
 

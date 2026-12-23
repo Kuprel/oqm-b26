@@ -1,0 +1,32 @@
+import FamilyBound
+
+/-!
+# Generated test matrices
+-/
+
+namespace B26.Color.ElevenFiveSixZ
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 80000000
+
+def qTest1 : PackedTest where
+  slots := ⟨22,2,2⟩
+  tabs := [
+    ⟨⟨1,5,16⟩,⟨2,0,0⟩,⟨2,0,0⟩⟩,⟨⟨2,4,16⟩,⟨1,1,0⟩,⟨2,0,0⟩⟩,⟨⟨2,4,16⟩,⟨2,0,0⟩,⟨1,1,0⟩⟩,
+    ⟨⟨3,3,16⟩,⟨0,2,0⟩,⟨2,0,0⟩⟩]
+  squares := [
+  ⟨0,3,1,267,134,3,
+   [
+    0x7caf9dcc5f3ff4be4cd57896415adbce1686b2222ad640000000000000000000000,
+    0x22fd7d62d6005790cbf570ae32982c888a66ea99fb8f000000000000000000000003fc8d37ed1ad90153605914688d423c691e7a2838850c0000000000000000000000,
+    0x128ec38efd7ee819a5079fe9aa0718a084999e86151c200000000000000000000001d72577929a01f3805fa8692dd80a89fd284fd4282f1000000000000000000000003ffcf0b5061cf5fe6ca52b217bc7f8f83be894561a3e00000000000000000000000],
+   [
+    0x3f2915c13a01d40acff2d1afbfce35fe61,
+    0xa7200f14c820ce29d12bc22d82fbd19b09fe3ab7acc6ccb0621fc001e165e4c70d2,
+    0x29b0d3d3af8522045295291c529d9e0e365e96090ced808e92c5da435e4164db1805ffe6dcd4fed5c16f66698507e29bcf81e],
+   [
+    0x925,
+    0x96c,
+    0xf2c]⟩]
+
+end B26.Color.ElevenFiveSixZ

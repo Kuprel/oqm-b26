@@ -1,6 +1,6 @@
 # Sharp bounds for fermionic reduced density matrices
 
-For even particle and orbital counts we prove the sharp fermionic reduced density matrix bound at every cut through sixteen orbitals. In arbitrary even ambient dimension the bound also holds through twelve particles, for two holes, and whenever one side of the cut has at most four particles. We use the convention in which the K-particle reduction has trace equal to the binomial coefficient counting K-subsets of the particles. The final fourteen-orbital case is a five-form inequality with sharp constant 12/5. Its finite integer certificate is verified in Lean.
+For even particle and orbital counts we prove the sharp fermionic reduced density matrix bound at every cut through 22 orbitals. In arbitrary even ambient dimension the bound also holds through twelve particles, for two holes, and whenever one side of the cut has at most four particles. We use the convention in which the K-particle reduction has trace equal to the binomial coefficient counting K-subsets of the particles. The final fourteen-orbital case is a five-form inequality with sharp constant 12/5. Its finite integer certificate is verified in Lean, and so are separate certificates for the new cases in eighteen, twenty and 22 orbitals.
 
 ## Normalize before comparing eigenvalues
 
@@ -36,6 +36,14 @@ Sharpness means that some nonzero $x,z$ attain equality. The optimizing pair can
 **Theorem 8 (sixteen orbitals, `FermionBounds.sharp_through_sixteen`).** If $m\leq8$, the inequality holds with equality attainable for every admissible $n,K$.
 
 Theorem 8 follows from Theorem 1 and the bounds behind Theorem 7. By the [largest-ratio reduction](#the-last-case-in-fourteen-orbitals) the only possible failures in sixteen orbitals have degrees $(5,5,6)$ and $(7,5,4)$, which are the size-five cuts of ten and twelve particles. Theorem 7 contains Theorems 2 and 3, which are used in its proof. It has two separate certificates, described in [TWELVE.md](proofs/TWELVE.md). Theorem 5 uses Theorems 1, 2 and 4 as base cases. Its proof is in [THREE_SHARP.md](proofs/THREE_SHARP.md). The sections below describe the others.
+
+**Theorem 9 (eighteen orbitals, `FermionBounds.sharp_through_eighteen`).** If $m\leq9$, the inequality holds with equality attainable for every admissible $n,K$.
+
+**Theorem 10 (twenty orbitals, `FermionBounds.sharp_through_twenty`).** If $m\leq10$, the inequality holds with equality attainable for every admissible $n,K$.
+
+**Theorem 11 (22 orbitals, `FermionBounds.sharp_through_twenty_two`).** If $m\leq11$, the inequality holds with equality attainable for every admissible $n,K$.
+
+Theorems 9 and 10 are proved [below](#eighteen-and-twenty-orbitals), and Theorem 11 [after them](#22-orbitals).
 
 For example at eight particles and fourteen orbitals the three-particle bound is $2$ in this normalization and $1/28$ after division by $\binom83$. At ten particles and fourteen orbitals the five-particle bound is $12/5$. At twelve particles and sixteen orbitals it is $20/7$.
 
@@ -98,9 +106,50 @@ K_j(u,v)=\sum_{T\mathbf1=u,\,T^{\mathsf T}\mathbf1=v}\frac{M^T}{T!},
 $$
 Removing one entry and summing over positions gives the recurrence for $jK_j$ from $K_{j-1}$. The tensor construction proves positivity of the resulting quadratic tests in the Fischer pairing. Particle-hole substitutions express all three coefficient arrays through the first one. The zero relations use transposition and the change of sign on exchanging the two equal odd-degree input copies.
 
-To check coefficient lists exactly, the code packs integer coefficients in powers of $2^{512}$ with a strict bound on the combined absolute contributions. A least differing index in two equal encodings would give a nonzero difference divisible by $2^{512}$ and strictly smaller in absolute value. The certificate vectors, identities and bounds are included in Lean. The arithmetic is checked with `decide +kernel`.
+To check coefficient lists exactly, the code packs integer coefficients in powers of $2^{1024}$ with a strict bound on the combined absolute contributions. A least differing index in two equal encodings would give a nonzero difference divisible by $2^{1024}$ and strictly smaller in absolute value. The certificate vectors, identities and bounds are included in Lean. The arithmetic is checked with `decide +kernel`.
 
-The entry file states the eight theorems. For the fourteen-orbital certificate see `lean/FiveTests.lean`, `lean/FiveArrays.lean` and `lean/Fourteen.lean`. The general conjecture in arbitrary dimensions and particle counts is outside the result.
+The entry file states the eleven theorems. For the fourteen-orbital certificate see `lean/FiveTests.lean`, `lean/FiveArrays.lean` and `lean/Fourteen.lean`.
+
+## Eighteen and twenty orbitals
+
+By the largest-ratio reduction a failure in eighteen orbitals would have degrees $(5,5,8)$, $(7,5,6)$, $(9,5,4)$ or $(7,7,4)$. In twenty orbitals the candidates are $(5,5,10)$, $(7,5,8)$, $(7,7,6)$, $(9,5,6)$, $(9,7,4)$ and $(11,5,4)$. The triples with second degree five are cases of the bounds for ten and twelve particles behind Theorem 7. Each of the other five has its own integer certificate of the kind described above, at its one size.
+
+The tests now pair tables of three rows for an input of any odd degree. Lean recomputes each test from its packed integer rows and checks that the tests, their particle-hole substitutions and some vanishing relations add up to a positive multiple of the sharp gap. With few holes, some corners of the substituted arrays cannot be filled by any table. Their values vanish, and the certificates may add multiples of them. These are the orbital degree identities of [COLOR.md](proofs/COLOR.md). The largest coefficients have about 700 bits, which is why digits of 1024 bits are used. Lean computes each large power of two as a power of $2^{1024}$, because its kernel evaluates $2^k$ quickly only for $k<2^{24}$.
+
+The certificates are in the files `lean/NineFive*`, `lean/SevenSeven*`, `lean/NineSeven*` and `lean/ElevenFive*`. The theorems that use them are in `lean/FourteenBounds.lean`, `lean/NineSevenBounds.lean`, `lean/ElevenFiveBounds.lean`, `lean/Eighteen.lean` and `lean/Twenty.lean`.
+
+## 22 orbitals
+
+The largest-ratio reduction leaves nine candidates in 22 orbitals.
+
+| Degrees | Sharp value | Proof |
+|---|---:|---|
+| $(5,5,12)$ | $56/15$ | the bound for ten particles behind Theorem 7 |
+| $(7,5,10)$ | $14/3$ | the bound for twelve particles behind Theorem 7 |
+| $(9,5,8)$ | $5$ | own certificate, `sharp_nine_five_eight` |
+| $(7,7,8)$ | $35/6$ | own certificate, `sharp_seven_seven_eight` |
+| $(9,7,6)$ | $35/6$ | own certificate, `sharp_nine_seven_six` |
+| $(11,7,4)$ | $14/3$ | own certificate, `sharp_eleven_seven_four` |
+| $(9,9,4)$ | $5$ | own certificate, `sharp_nine_nine_four` |
+| $(11,5,6)$ | $14/3$ | coupled certificate, `ElevenFiveSix.estimate` |
+| $(13,5,4)$ | $56/15$ | coupled certificate, `Coupled.estimate` |
+
+The five certificates in the middle are of the kind used in eighteen and twenty orbitals. They bound the maximum at their own degrees. The certificate for $(11,7,4)$ has 9 tests and 37 values at corners that cannot be filled. The one for $(9,9,4)$ has 8 tests and 13 such values.
+
+The last two cases use more. Let $y$ be the five-form and $x$ the other input of a maximizing pair, and let $z$ be the normalized Hodge dual of $y\wedge x$. The certificate tests the polynomials of the triples $(y,y,x)$ and $(y,y,z)$ together. The two polynomials share the self moments of $y$, and the mixing identities at a maximum link their other moments. The certificate also uses inequalities that hold at a largest violating ratio, because the bounds at other cuts are then violated by no larger factor. There are two such comparisons for $(13,5,4)$ and three for $(11,5,6)$. They are proved in `lean/Coupled.lean` and `lean/CoupledThird.lean`. So these two cases exclude a largest violating ratio and do not bound a single cut on their own. That is all the reduction needs, and Theorem 11 then gives the bound at every cut.
+
+`lean/TwentyTwoAll.lean` joins the nine cases. The two certificates with four holes are in the files `lean/ElevenSevenFour*` and `lean/NineNineFour*`, the coupled ones in `lean/Coupled*` and `lean/ElevenFiveSix*`. The general conjecture in arbitrary dimensions and particle counts is outside the result.
+
+## Related work
+
+Several people proved cases of the conjecture in December 2026. We have not checked their proofs and do not use them.
+
+- [D. Gallardo Loya](https://github.com/jpbruneton/open_quantum_problems/issues/196) proves $K=3$ and $K=4$ for all even particle and orbital counts in Lean, and posted this first. Theorems 5 and 6 are a separate proof. That work also treats odd particle or orbital counts for $K\leq3$.
+- [X. Zhang and Z. Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2431) prove every even cut for up to 32 particles in every even dimension, and find the maximizers. This includes the even cuts in Theorems 7 to 11.
+- [Z. Nie](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) proves the value for each fixed $K$ once $2n-K$ and $2m-2n$ exceed a constant that is not explicit.
+- [D. Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4248) proves $K=3$ when the bound is at least $3+\sqrt2$.
+
+An [earlier version](https://isitsolved.com/journal/3ac6808bdc6e) of this note, from 19 December 2026, has Theorems 1 to 4. We know of no other explicit result for odd $K\geq5$ with $2n-K\geq5$ and at least four holes.
 
 ## Source material
 

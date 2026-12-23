@@ -2,7 +2,8 @@ import Fourteen
 import Eight
 import SlaterWitness
 import ThreeSharp
-import Sixteen
+import Twenty
+import TwentyTwoAll
 
 /-!
 # Sharp bounds for fermionic reduced density matrices
@@ -24,6 +25,15 @@ theorem sharp_through_fourteen : type_of% @B26.Color.sharp_through_fourteen :=
 
 theorem sharp_through_sixteen : type_of% @B26.Color.sharp_through_sixteen :=
   @B26.Color.sharp_through_sixteen
+
+theorem sharp_through_eighteen : type_of% @B26.Color.sharp_through_eighteen :=
+  @B26.Color.sharp_through_eighteen
+
+theorem sharp_through_twenty : type_of% @B26.Color.sharp_through_twenty :=
+  @B26.Color.sharp_through_twenty
+
+theorem sharp_through_twenty_two : type_of% @B26.Color.sharp_through_twenty_two :=
+  @B26.Color.sharp_through_twenty_two
 
 theorem all_eight : type_of% @B26.Fock.all_eight :=
   @B26.Fock.all_eight
@@ -52,6 +62,9 @@ end FermionBounds
 #print axioms FermionBounds.sharp_through_four
 #print axioms FermionBounds.sharp_through_fourteen
 #print axioms FermionBounds.sharp_through_sixteen
+#print axioms FermionBounds.sharp_through_eighteen
+#print axioms FermionBounds.sharp_through_twenty
+#print axioms FermionBounds.sharp_through_twenty_two
 #print axioms FermionBounds.all_eight
 #print axioms FermionBounds.sharp_eight
 #print axioms FermionBounds.all_ten

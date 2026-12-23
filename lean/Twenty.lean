@@ -1,41 +1,42 @@
-import Fourteen
+import Eighteen
+import NineSevenBounds
+import ElevenFiveBounds
 
-/-! The remaining hypotheses for the exact certificate check through twenty orbitals. -/
+/-!
+# Every case in up to twenty orbitals
+
+A possible failure in twenty orbitals has degrees (5,5,10), (7,5,8),
+(7,7,6), (9,5,6), (9,7,4) or (11,5,4).
+-/
+
 namespace B26.Color
 open B26.Fock
+variable {ι : Type} [LinearOrder ι] [Fintype ι] {m n K : ℕ}
 
-structure TwelveAverages : Prop where
-  a556 : OrbitalAverage 5 5 6
-  a754 : OrbitalAverage 7 5 4
-  a558 : OrbitalAverage 5 5 8
-  a756 : OrbitalAverage 7 5 6
-  a774 : OrbitalAverage 7 7 4
-  a954 : OrbitalAverage 9 5 4
-  a5510 : OrbitalAverage 5 5 10
-  a758 : OrbitalAverage 7 5 8
-  a776 : OrbitalAverage 7 7 6
-  a956 : OrbitalAverage 9 5 6
-  a974 : OrbitalAverage 9 7 4
-  a1154 : OrbitalAverage 11 5 4
-
-theorem through_twenty_of_averages {ι : Type} [LinearOrder ι] [Fintype ι] {m n K : ℕ}
-    (A : TwelveAverages) (hd : Fintype.card ι = 2*m) (hm : m ≤ 10)
-    (hn : n ≤ m) (hk : K ≤ 2*n) : DensityBound ι (2*n) K (catalogue m n K) := by
+/-- Every admissible particle count and every cut in up to twenty orbitals. -/
+theorem all_through_twenty (he : Fintype.card ι = 2*m)
+    (hm : m ≤ 10) (hn : n ≤ m) (hk : K ≤ 2*n) :
+    DensityBound ι (2*n) K (catalogue m n K) := by
   by_cases small : m ≤ 9
-  · exact through_eighteen_of_averages
-      ⟨average_five_four.orbital,A.a556,A.a754,A.a558,A.a756,A.a774,A.a954⟩ hd small hn hk
-  apply all_of_five hd hn hk
+  · exact all_through_eighteen he small hn hk
+  apply all_of_five he hn hk
   intro a b c ha hab hc x y D w
-  have hw := w.dim
-  have cases : (a=2 ∧ b=2 ∧ c=5) ∨ (a=2 ∧ b=3 ∧ c=4) ∨ (a=3 ∧ b=3 ∧ c=3) ∨
-      (a=2 ∧ b=4 ∧ c=3) ∨ (a=3 ∧ b=4 ∧ c=2) ∨ (a=2 ∧ b=5 ∧ c=2) := by omega
-  rcases cases with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|
-    ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
-  · exact A.a5510.exclude w
-  · exact A.a758.exclude w
-  · exact A.a776.exclude w
-  · exact A.a956.exclude w
-  · exact A.a974.exclude w
-  · exact A.a1154.exclude w
+  have hd := w.dim
+  rcases (show a = 2 ∧ b = 2 ∧ c = 5 ∨ a = 2 ∧ b = 3 ∧ c = 4 ∨ a = 3 ∧ b = 3 ∧ c = 3 ∨
+      a = 2 ∧ b = 4 ∧ c = 3 ∨ a = 3 ∧ b = 4 ∧ c = 2 ∨ a = 2 ∧ b = 5 ∧ c = 2 by omega) with
+    ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
+  · exact worst_exclude w ((sharp_five_five 2).triple (by omega))
+  · exact worst_exclude w ((sharp_five_seven 2).triple (by omega)).swap
+  · exact worst_exclude w (sharp_seven_seven_six.triple (by omega))
+  · exact worst_exclude w (sharp_nine_five_six.triple (by omega))
+  · exact worst_exclude w (sharp_nine_seven_four.triple (by omega))
+  · exact worst_exclude w (sharp_eleven_five_four.triple (by omega))
+
+theorem sharp_through_twenty (he : Fintype.card ι = 2*m)
+    (hm : m ≤ 10) (hn : n ≤ m) (hk : K ≤ 2*n) :
+    DensityBound ι (2*n) K (catalogue m n K) ∧
+    ∃ x z : State ι, Degree K x ∧ Degree (2*n) z ∧ 0 < Fock.sq x ∧ 0 < Fock.sq z ∧
+      rayleigh x z = catalogue m n K * Fock.sq x * Fock.sq z :=
+  ⟨all_through_twenty he hm hn hk, slater_attained he hn hk⟩
 
 end B26.Color
