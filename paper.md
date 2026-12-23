@@ -1,6 +1,6 @@
 # Sharp bounds for fermionic reduced density matrices
 
-For even particle and orbital counts we prove the sharp fermionic reduced density matrix bound at every cut through 22 orbitals. In arbitrary even ambient dimension the bound also holds through twelve particles, for two holes, and whenever one side of the cut has at most four particles. We use the convention in which the K-particle reduction has trace equal to the binomial coefficient counting K-subsets of the particles. The final fourteen-orbital case is a five-form inequality with sharp constant 12/5. Its finite integer certificate is verified in Lean, and so are separate certificates for the new cases in eighteen, twenty and 22 orbitals.
+For even particle and orbital counts we prove the sharp fermionic reduced density matrix bound at every cut through 22 orbitals. In arbitrary even ambient dimension the bound also holds through twelve particles, for two holes, and whenever one side of the cut has at most four particles. We use the convention in which the K-particle reduction has trace equal to the binomial coefficient counting K-subsets of the particles. The final fourteen-orbital case is a five-form inequality with sharp constant 12/5. Its finite integer certificate is verified in Lean, and so are separate certificates for the new cases in eighteen, twenty and 22 orbitals. A weaker bound with an explicit constant holds at every size.
 
 ## Normalize before comparing eigenvalues
 
@@ -44,6 +44,17 @@ Theorem 8 follows from Theorem 1 and the bounds behind Theorem 7. By the [larges
 **Theorem 11 (22 orbitals, `FermionBounds.sharp_through_twenty_two`).** If $m\leq11$, the inequality holds with equality attainable for every admissible $n,K$.
 
 Theorems 9 and 10 are proved [below](#eighteen-and-twenty-orbitals), and Theorem 11 [after them](#22-orbitals).
+
+**Theorem 12 (every size, `FermionBounds.even_density`, `FermionBounds.odd_density`).** For every particle number $N$ and every number of orbitals, even or odd, the largest eigenvalue $`\lambda_K`$ of the $K$-particle reduction satisfies
+```math
+\lambda_K\leq\Big(\frac{eN}{K}\Big)^{K/2}\ (K\text{ even}),\qquad
+\lambda_K\leq\sum_{j=0}^{(K-1)/2}\binom K{2j}\Big(\frac{e(N-K)}{2j}\Big)^j\ (K\text{ odd}),
+```
+where the term $j=0$ is $1$.
+
+**Theorem 13 (even cuts within a constant factor, `FermionBounds.even_yang`, `FermionBounds.even_yang_sqrt`).** For $1\le k\le n\le m$ the $2k$-particle bound holds with $C(m,n,2k)$ replaced by $`\dfrac{k!\,e^k}{k^k}\,C(m,n,2k)\leq e\sqrt k\;C(m,n,2k)`$.
+
+Theorems 12 and 13 are not sharp. They cover the sizes that Theorems 1 to 11 leave open. Their proof is in [UNIFORM.md](proofs/UNIFORM.md) and is outlined [at the end](#a-bound-at-every-size).
 
 For example at eight particles and fourteen orbitals the three-particle bound is $2$ in this normalization and $1/28$ after division by $\binom83$. At ten particles and fourteen orbitals the five-particle bound is $12/5$. At twelve particles and sixteen orbitals it is $20/7$.
 
@@ -108,7 +119,7 @@ Removing one entry and summing over positions gives the recurrence for $`jK_j`$ 
 
 To check coefficient lists exactly, the code packs integer coefficients in powers of $2^{1024}$ with a strict bound on the combined absolute contributions. A least differing index in two equal encodings would give a nonzero difference divisible by $2^{1024}$ and strictly smaller in absolute value. The certificate vectors, identities and bounds are included in Lean. The arithmetic is checked with `decide +kernel`.
 
-The entry file states the eleven theorems. For the fourteen-orbital certificate see `lean/FiveTests.lean`, `lean/FiveArrays.lean` and `lean/Fourteen.lean`.
+The entry file states all thirteen theorems. For the fourteen-orbital certificate see `lean/FiveTests.lean`, `lean/FiveArrays.lean` and `lean/Fourteen.lean`.
 
 ## Eighteen and twenty orbitals
 
@@ -140,6 +151,12 @@ The last two cases use more. Let $y$ be the five-form and $x$ the other input of
 
 `lean/TwentyTwoAll.lean` joins the nine cases. The two certificates with four holes are in the files `lean/ElevenSevenFour*` and `lean/NineNineFour*`, the coupled ones in `lean/Coupled*` and `lean/ElevenFiveSix*`. The general conjecture in arbitrary dimensions and particle counts is outside the result.
 
+## A bound at every size
+
+Split the orbitals into two halves, up and down. A form becomes a matrix whose rows are the up sets and whose columns are the down sets, and the volume coefficient of $x\wedge y\wedge z$ becomes, up to a phase, an expectation of the tensor product of the three matrices in a real vector. The Cauchy–Schwarz inequality then compares each matrix $X$ with $|X|$ and $`|X^*|`$. So some maximizing triple of even forms has positive matrices. The same holds after a rotation by a quarter turn in any one pair of orbitals, and the two conditions together make every unpaired coefficient vanish. For paired forms the bound follows by induction from an inequality for a single pair. Weights on the degrees turn it into a bound at fixed degrees. For odd $K$ the anticommutator of the $K$-particle annihilator with its adjoint reduces the cut to smaller even ones.
+
+The files are `lean/Factor.lean`, `lean/UpDown.lean`, `lean/Volume.lean`, `lean/QuarterTurn.lean`, `lean/PairedMax.lean`, `lean/Site.lean`, `lean/Entropy.lean`, `lean/Extend.lean` and `lean/Uniform.lean`.
+
 ## Related work
 
 Several people proved cases of the conjecture in December 2026. We have not checked their proofs and do not use them.
@@ -148,6 +165,8 @@ Several people proved cases of the conjecture in December 2026. We have not chec
 - [X. Zhang and Z. Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2431) prove every even cut for up to 32 particles in every even dimension, and find the maximizers. This includes the even cuts in Theorems 7 to 11.
 - [Z. Nie](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) proves the value for each fixed $K$ once $2n-K$ and $2m-2n$ exceed a constant that is not explicit.
 - [D. Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4248) proves $K=3$ when the bound is at least $3+\sqrt2$.
+
+For large particle numbers there is earlier work on the bound at every $K$. The order $`N^{\lfloor K/2\rfloor}`$ is due to Yang, with an argument of Bell for odd $K$. [R. Reuvers](https://arxiv.org/abs/2612.22877) (Theorem 8) proves the sharp leading term for every $K$, with an error whose constant is not explicit. [UNIFORM.md](proofs/UNIFORM.md) compares the constants with Theorem 12.
 
 An [earlier version](https://isitsolved.com/journal/3ac6808bdc6e) of this note, from 19 December 2026, has Theorems 1 to 4. We know of no other explicit result for odd $K\geq5$ with $2n-K\geq5$ and at least four holes.
 

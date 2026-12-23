@@ -15,16 +15,26 @@ Yang's value is the exact maximum in each of these ranges.
 | Up to 12 particles, any $m$, every $K$ | Lean | `FermionBounds.all_twelve`, `FermionBounds.sharp_ten`, `FermionBounds.sharp_twelve`, explained in [TWELVE.md](proofs/TWELVE.md) |
 | Two holes ($m=n+1$), every $K$ | Lean | `FermionBounds.sharp_two_holes` |
 
-Attainment holds for every $m$, $n$ and $K$ (`B26.Fock.slater_attained`). The bound at an odd $K$ implies the bound at $K+1$ (`B26.Fock.density_step`). So the upper bound for odd $K\ge5$ is what remains in general.
+A weaker bound holds at every size. It is not sharp.
 
-Every row is proved in Lean without hypotheses. Two notes give second proofs that use exact Python checks. [TWENTYTWO.md](proofs/TWENTYTWO.md) treats 22 orbitals, and [FIVE.md](proofs/FIVE.md) treats ten and twelve particles.
+| Range | Bound on the largest eigenvalue | Where |
+| --- | --- | --- |
+| Even $K$, any number $N$ of particles and any number of orbitals | $(eN/K)^{K/2}$ | `FermionBounds.even_density` |
+| Odd $K$, any number $N$ of particles and any number of orbitals | $`\sum_{j=0}^{(K-1)/2}\binom K{2j}\big(\tfrac{e(N-K)}{2j}\big)^j`$, the $j=0$ term being $1$ | `FermionBounds.odd_density` |
+| Even $K$, $N$ and $M$ | $e\sqrt{K/2}$ times Yang's value | `FermionBounds.even_yang_sqrt` |
+
+These are proved in Lean and explained in [UNIFORM.md](proofs/UNIFORM.md), which also compares them with earlier work.
+
+Attainment holds for every $m$, $n$ and $K$ (`B26.Fock.slater_attained`). The bound at an odd $K$ implies the bound at $K+1$ (`B26.Fock.density_step`). So the sharp upper bound for odd $K\ge5$ is what remains in general.
+
+Every row of the first table is proved in Lean without hypotheses. Two notes give second proofs that use exact Python checks. [TWENTYTWO.md](proofs/TWENTYTWO.md) treats 22 orbitals, and [FIVE.md](proofs/FIVE.md) treats ten and twelve particles.
 
 ## Files
 
 | Path | Contents |
 | --- | --- |
 | [paper.md](paper.md) | The results proved entirely in Lean |
-| [proofs](proofs) | The three-particle proof, the proof for ten and twelve particles and the certificate proofs. [COLOR.md](proofs/COLOR.md) explains the certificates |
+| [proofs](proofs) | The three-particle proof, the proof for ten and twelve particles, the bound at every size and the certificate proofs. [COLOR.md](proofs/COLOR.md) explains the certificates |
 | [lean](lean) | All Lean files. [FermionBounds.lean](lean/FermionBounds.lean) states the main theorems |
 | [scripts](scripts), [results](results) | Exact checkers and their certificates |
 

@@ -4,6 +4,7 @@ import SlaterWitness
 import ThreeSharp
 import Twenty
 import TwentyTwoAll
+import Uniform
 
 /-!
 # Sharp bounds for fermionic reduced density matrices
@@ -56,6 +57,21 @@ theorem sharp_twelve : type_of% @B26.Fock.sharp_twelve :=
 theorem sharp_two_holes : type_of% @B26.Fock.sharp_two_holes :=
   @B26.Fock.sharp_two_holes
 
+theorem even_density : type_of% @B26.Fock.even_density :=
+  @B26.Fock.even_density
+
+theorem odd_density : type_of% @B26.Color.odd_density :=
+  @B26.Color.odd_density
+
+theorem even_yang : type_of% @B26.Fock.even_yang :=
+  @B26.Fock.even_yang
+
+theorem even_yang_sqrt : type_of% @B26.Fock.even_yang_sqrt :=
+  @B26.Fock.even_yang_sqrt
+
+theorem even_mixed : type_of% @B26.Fock.even_mixed :=
+  @B26.Fock.even_mixed
+
 end FermionBounds
 
 #print axioms FermionBounds.three_sharp
@@ -72,3 +88,8 @@ end FermionBounds
 #print axioms FermionBounds.all_twelve
 #print axioms FermionBounds.sharp_twelve
 #print axioms FermionBounds.sharp_two_holes
+#print axioms FermionBounds.even_density
+#print axioms FermionBounds.odd_density
+#print axioms FermionBounds.even_yang
+#print axioms FermionBounds.even_yang_sqrt
+#print axioms FermionBounds.even_mixed
