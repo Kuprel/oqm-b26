@@ -1,11 +1,40 @@
-name = "B26"
+name = "FermionBounds"
 version = "1.0.0"
-defaultTargets = ["B26"]
+defaultTargets = ["FermionBounds"]
+srcDir = "lean"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.0"
 
+# Every file in lean/ must be listed here.
 [[lean_lib]]
-name = "B26"
+name = "FermionBounds"
+roots = [
+  "Alternating", "Audit", "Balance", "Blocked", "Canonical", "Centered", "ColorAction",
+  "ColorAverage", "ColorCorner", "ColorCriterion", "ColorCross", "ColorGram",
+  "ColorKernel", "ColorMerge", "ColorMinor", "ColorMix", "ColorMoment", "ColorOrbit",
+  "ColorSign", "ColorSquare", "ColorStationary", "ColorSwap", "ColorSymmetric",
+  "ColorTable", "ColorWeight", "Constant", "Corner", "Coupled", "CutComparison",
+  "Cyclic", "Density", "Derivative", "Dimensions", "Dual", "Eight", "FermionBounds",
+  "FirstTwo", "Fischer", "FiveArrays", "FiveFamily", "FiveGap", "FiveTests", "Fock",
+  "Fourteen", "GramCode", "GramMatrix", "GrowingTables", "HigherDerivative",
+  "IntegerEncoding", "Joint", "Locked", "Matching", "Maximum", "Mixed", "Moments",
+  "NoThree", "Occupied", "OddOperator", "Operators", "OrbitalDegree", "Ordering",
+  "PairBound", "PairForm", "PairStability", "Paired", "Pairs", "Parity",
+  "ParticleRange", "Partitions", "Pauli", "PivotCode", "Ratio", "Reflection",
+  "Relations", "Restriction", "Scalar", "Sectors", "SelfTransfer", "Six", "Sixteen",
+  "SizeCheck", "SizeCheckP1", "SizeCheckP2", "SizeCheckQ", "SizeCheckS1", "SizeCheckS2",
+  "SizeCode", "SizeGap", "SizeMoveQ", "SizeMoveS1", "SizeMoveS2", "SizeRelations",
+  "SizeTestsP1", "SizeTestsP2", "SizeTestsQ", "SizeTestsS1", "SizeTestsS2",
+  "SlaterWitness", "Spectral", "Spectrum", "TableExpansion", "TableRelations",
+  "TenParticles", "Three", "ThreeCap", "ThreeConstants", "ThreeEnd", "ThreeEnergy",
+  "ThreeForm", "ThreeJoin", "ThreeReal", "ThreeSharp", "ThreeSpread", "ThreeWorst",
+  "Traces", "Transfer", "TwelveCheck", "TwelveCheckP", "TwelveCheckQ", "TwelveCheckS1",
+  "TwelveCheckS1A", "TwelveCheckS1B", "TwelveCheckS1C", "TwelveCheckS1D",
+  "TwelveCheckS2", "TwelveMoveQ", "TwelveMoveS1", "TwelveMoveS2", "TwelveParticles",
+  "TwelvePartsS1", "TwelveRelations", "TwelveTestsP", "TwelveTestsQ", "TwelveTestsS1",
+  "TwelveTestsS2", "TwelveValidS1", "Twenty", "TwentyTwo", "TwoHoles", "View", "Wedge",
+  "Weighted",
+]

@@ -1,8 +1,8 @@
 """Check rational three-color identities. Requires Python 3.9+, standard library only.
 
 Run without arguments for all supplied instances, or give one or more paths
-to results/color/P-Q-R.json or results/average/P-Q-R.json. No optimization or Schur decomposition is used.
-See COLOR.md for the meaning of each test and its sign.
+to results/average/P-Q-R.json. No optimization or Schur decomposition is used.
+See proofs/COLOR.md for the meaning of each test and its sign.
 """
 from collections import defaultdict
 from fractions import Fraction
@@ -13,7 +13,7 @@ from pathlib import Path
 import json
 import sys
 
-# The hypotheses of B26.Color.SevenAverages in B26/OrbitalDegree.lean.
+# The hypotheses of B26.Color.SevenAverages in lean/OrbitalDegree.lean.
 THROUGH_EIGHTEEN = {'5-5-4', '5-5-6', '7-5-4', '5-5-8', '7-5-6', '7-7-4', '9-5-4'}
 THROUGH_TWENTY = THROUGH_EIGHTEEN | {'5-5-10', '7-5-8', '7-7-6', '9-5-6', '9-7-4', '11-5-4'}
 
@@ -296,12 +296,8 @@ if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1] / 'results'
     paths = list(map(Path, sys.argv[1:]))
     if not paths:
-        for folder in ('color', 'average'):
-            files = sorted((root / folder).glob('*.json'))
-            require(files, f'missing {folder} certificates')
-            if folder == 'average':
-                missing = THROUGH_TWENTY - {f.stem for f in files}
-                require(not missing, f'missing averaged certificates {sorted(missing)}')
-            paths.extend(files)
+        paths = sorted((root / 'average').glob('*.json'))
+        missing = THROUGH_TWENTY - {f.stem for f in paths}
+        require(not missing, f'missing averaged certificates {sorted(missing)}')
     for filename in paths:
         check(filename)

@@ -1,0 +1,61 @@
+import Fourteen
+import Eight
+import SlaterWitness
+import ThreeSharp
+import Sixteen
+
+/-!
+# Sharp bounds for fermionic reduced density matrices
+
+Each declaration copies the exact type and proof of the imported result.
+The names in this module correspond to the numbered statements in the note.
+-/
+
+namespace FermionBounds
+
+theorem three_sharp : type_of% @B26.Fock.three_sharp :=
+  @B26.Fock.three_sharp
+
+theorem sharp_through_four : type_of% @B26.Fock.sharp_through_four :=
+  @B26.Fock.sharp_through_four
+
+theorem sharp_through_fourteen : type_of% @B26.Color.sharp_through_fourteen :=
+  @B26.Color.sharp_through_fourteen
+
+theorem sharp_through_sixteen : type_of% @B26.Color.sharp_through_sixteen :=
+  @B26.Color.sharp_through_sixteen
+
+theorem all_eight : type_of% @B26.Fock.all_eight :=
+  @B26.Fock.all_eight
+
+theorem sharp_eight : type_of% @B26.Fock.sharp_eight :=
+  @B26.Fock.sharp_eight
+
+theorem all_ten : type_of% @B26.Fock.all_ten :=
+  @B26.Fock.all_ten
+
+theorem sharp_ten : type_of% @B26.Fock.sharp_ten :=
+  @B26.Fock.sharp_ten
+
+theorem all_twelve : type_of% @B26.Fock.all_twelve :=
+  @B26.Fock.all_twelve
+
+theorem sharp_twelve : type_of% @B26.Fock.sharp_twelve :=
+  @B26.Fock.sharp_twelve
+
+theorem sharp_two_holes : type_of% @B26.Fock.sharp_two_holes :=
+  @B26.Fock.sharp_two_holes
+
+end FermionBounds
+
+#print axioms FermionBounds.three_sharp
+#print axioms FermionBounds.sharp_through_four
+#print axioms FermionBounds.sharp_through_fourteen
+#print axioms FermionBounds.sharp_through_sixteen
+#print axioms FermionBounds.all_eight
+#print axioms FermionBounds.sharp_eight
+#print axioms FermionBounds.all_ten
+#print axioms FermionBounds.sharp_ten
+#print axioms FermionBounds.all_twelve
+#print axioms FermionBounds.sharp_twelve
+#print axioms FermionBounds.sharp_two_holes

@@ -1,6 +1,6 @@
 """Verify the odd-degree polynomial certificates with exact arithmetic.
 
-Standard library only. See FIVE.md for the polynomial degree argument. The
+Standard library only. See proofs/FIVE.md for the polynomial degree argument. The
 input file stores coefficients in ascending order in t = c - first.
 """
 from fractions import Fraction

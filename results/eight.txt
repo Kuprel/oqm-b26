@@ -1,6 +1,0 @@
-Yang: F=9/5, score=37/20, residual=0
-Disjoint: F=1, score=121/20, residual=33/5
-Weighted bound in d=11: 6171/4051. After projection in d=12: 129591/64816 < 2.
-Assuming F >= 19/10 gives Tr(A^2) <= 741924713/693020250 and F <= 189051/100000 < 19/10.
-Second-moment estimate in d=11: H < 751/500.
-Four-form estimate: F >= 37/20 gives a contradiction of 3807809/140035500.

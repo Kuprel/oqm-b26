@@ -1,4 +1,4 @@
-"""Universal scalar inequalities in THREE_SHARP.md using integer coefficients."""
+"""Universal scalar inequalities in proofs/THREE_SHARP.md using integer coefficients."""
 from collections import defaultdict
 from fractions import Fraction as F
 

@@ -1,4 +1,4 @@
-"""Exact certificates for every remaining triple in 22 orbitals. See TWENTYTWO.md.
+"""Exact certificates for every remaining triple in 22 orbitals. See proofs/TWENTYTWO.md.
 
 This checker takes no optimization results on trust. It reconstructs the
 functional on every monomial from the positive tests, two comparisons and
@@ -41,7 +41,7 @@ def positive_tests(entries):
 
 
 def mode(moments, other, complement, level):
-    """Q_level in the simultaneous contraction basis of MODES.md."""
+    """Q_level in the simultaneous contraction basis of proofs/TWENTYTWO.md."""
     if complement:
         other = D - other
         moments = [sum((-1)**i * comb(5-i, k-i) * moments[i]

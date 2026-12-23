@@ -1,1 +1,0 @@
-Paired-state moment, ratio, interpolation and projection identities passed for 995 triples.

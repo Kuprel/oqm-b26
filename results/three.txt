@@ -1,6 +1,0 @@
-d=6  largest sampled score=6.000000000000
-d=8  largest sampled score=6.000000000000
-d=10  largest sampled score=6.000000000000
-d=12  largest sampled score=6.000000000000
-d=14  largest sampled score=6.000000000000
-d=16  largest sampled score=6.000000000000
