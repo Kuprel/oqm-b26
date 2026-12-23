@@ -129,7 +129,7 @@ Kf=\sum_i a_i f a_i^*,\qquad Lf=\sum_i a_i^* f a_i .
 ```
 They are mutually adjoint in the Hilbert–Schmidt inner product. Both input and output degrees decrease by one for $K$ and increase by one for $L$. The anticommutation rules give $KL-LK=rI$ in the indicated degrees. The eigenvalues of $LK$ therefore belong to the list $j(j+r+1)$ for $0\le j\le q$. Indeed, decompose $Kf$ at the lower degrees where $r$ is replaced by $r+2$. For its component of index $j$, called $`g_j`$, the map $`L g_j/((j+1)(j+r+2))`$ contracts to $`g_j`$ and has eigenvalue $(j+1)(j+r+2)$. Subtraction of all these lifted components leaves a map in the kernel of $K$.
 
-Apply this decomposition to $f=|x\rangle\langle y|$, and let $`Q_j`$ be the squared norm of the $j$th orthogonal component. After $k$ contractions a component of index $j$ picks up a squared norm factor
+Apply this decomposition to $f=|x\rangle\langle y|$, and let $`Q_j`$ be the squared norm of the orthogonal component of index $j$. After $k$ contractions a component of index $j$ picks up a squared norm factor
 ```math
 \prod_{i=0}^{k-1}(j-i)(j+r+i+1).
 ```

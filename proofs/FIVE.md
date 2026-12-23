@@ -58,12 +58,7 @@ Multiply (2) by $D(t)$. The checker verifies $`V_i\mid D`$ by integer polynomial
 
 For $a=0,2$ the following two counts handle the growing factorials.
 
-1. In a symmetric coefficient for the matrix itself the two large occupations are $n+A,n+C$ with $A,C\ge0$. The checker verifies this at $t=0$. Fix all the table entries except its large diagonal entry, which must have the form $n+E$. The only varying factorials, after removing one factor $n!$, give
-   ```math
-   \frac{(n+A)!(n+C)!}{n!(n+E)!}
-   =\prod_{j=1}^A(n+j)\prod_{j=E+1}^C(n+j).
-   ```
-   The second product vanishes if $`n+E<0`$, precisely when this table is unavailable. The degree is $A+C-E\le u-1$ because $A-E$ counts entries in the large row outside the large column, whose total capacity is $u-1-C$. The cofactor and determinant slots stay fixed.
+1. In a symmetric coefficient for the matrix itself the two large occupations are $n+A,n+C$ with $A,C\ge0$. The checker verifies this at $t=0$. Fix all the table entries except its large diagonal entry, which must have the form $n+E$. The only varying factorials, after removing one factor $n!$, give $`\frac{(n+A)!(n+C)!}{n!(n+E)!}=\prod_{j=1}^A(n+j)\prod_{j=E+1}^C(n+j)`$. The second product vanishes if $`n+E<0`$, precisely when this table is unavailable. The degree is $A+C-E\le u-1$ because $A-E$ counts entries in the large row outside the large column, whose total capacity is $u-1-C$. The cofactor and determinant slots stay fixed.
 2. In the Fischer weight the large diagonal is $n+B$, where $`0\le B\le k_a`$ since the other two column sums add to $`k_a`$. Removing the second factor $n!$ leaves a polynomial of degree at most $`k_a`$.
 
 All off-diagonal sums are bounded independently of $t$. For an uncomplemented test both counts are constant. If $`s_i`$ is the largest degree of a vector coordinate, the bound on a summand after clearing denominators is therefore
