@@ -6,7 +6,7 @@ For $N=2n\le22$ fermions, $K=2k+e\le N$ and $`e\in\{0,1\}`$, the maximum eigenva
 ```
 The [paired construction](../lean/SlaterWitness.lean) attains it. The upper bound holds for arbitrary complex states and extends to mixtures by linearity in the state.
 
-Lean proves this statement without hypotheses as `FermionBounds.sharp_through_twenty_two`, from its own certificates. The [paper](../paper.md#22-orbitals) describes that proof. This note gives a second proof with different certificates.
+Lean proves this statement for the [quadratic form](../paper.md#normalize-before-comparing-eigenvalues) of the reduced matrix, without hypotheses, as `FermionBounds.sharp_through_twenty_two`, from its own certificates. The [paper](../paper.md#22-orbitals) describes that proof. This note gives a second proof with different certificates.
 
 The second proof is computer-assisted. A [Lean reduction](../lean/TwentyTwo.lean) proves the conclusion from eight averaged inequalities and one coupled inequality. Exact rational arithmetic outside Lean verifies their coefficients. Run the full arithmetic check from the project root with
 

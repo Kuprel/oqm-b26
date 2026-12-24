@@ -42,7 +42,7 @@ For $`P_2`$ and $`P_0`$ the first degree grows by $2t$. The $`\alpha_k`$ have de
 
 Only the last entry of a table grows with the number of holes. The second and third slots of each test contain at most one particle of that color between them. Hence the multinomial factor of the last entry is either $1$ or the entry itself, which is $2t$ plus a constant plus the sum of the four entries in the opposite corner. The constant is $1$ for ten particles and $-1$ for twelve. Every $`V_{ij}`$ is therefore linear in $t$ ([GrowingTables.lean](../lean/GrowingTables.lean)). The substitution that expresses the coefficients of $`P_2`$ and $`P_0`$ through those of $P$ does not depend on $t$ ([Corner.lean](../lean/Corner.lean)).
 
-Both sides are now polynomials in $t$ whose coefficients are integer linear forms. The code gives the coefficient of $t^d$ in position $n$ the place $n+756d$ and substitutes $2^{512}$ for the place variable. A bound on the sizes of all coefficients excludes carries, so equality of two integers proves the identity ([SizeCode.lean](../lean/SizeCode.lean)).
+Both sides are now polynomials in $t$ whose coefficients are integer linear forms. The code gives the coefficient of $t^d$ in position $n$ the place $n+756d$ and substitutes $2^{1024}$ for the place variable. A bound on the sizes of all coefficients excludes carries, so equality of two integers proves the identity ([SizeCode.lean](../lean/SizeCode.lean)).
 
 ## Where each step is in Lean
 

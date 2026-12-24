@@ -123,7 +123,7 @@ The entry file states all thirteen theorems. For the fourteen-orbital certificat
 
 ## Eighteen and twenty orbitals
 
-By the largest-ratio reduction a failure in eighteen orbitals would have degrees $(5,5,8)$, $(7,5,6)$, $(9,5,4)$ or $(7,7,4)$. In twenty orbitals the candidates are $(5,5,10)$, $(7,5,8)$, $(7,7,6)$, $(9,5,6)$, $(9,7,4)$ and $(11,5,4)$. The triples with second degree five are cases of the bounds for ten and twelve particles behind Theorem 7. Each of the other five has its own integer certificate of the kind described above, at its one size.
+By the largest-ratio reduction a failure in eighteen orbitals would have degrees $(5,5,8)$, $(7,5,6)$, $(9,5,4)$ or $(7,7,4)$. In twenty orbitals the candidates are $(5,5,10)$, $(7,5,8)$, $(7,7,6)$, $(9,5,6)$, $(9,7,4)$ and $(11,5,4)$. The triples that begin with $(5,5)$ or $(7,5)$ are cases of the bounds for ten and twelve particles behind Theorem 7. Each of the other six has its own integer certificate of the kind described above, at its one size.
 
 The tests now pair tables of three rows for an input of any odd degree. Lean recomputes each test from its packed integer rows and checks that the tests, their particle-hole substitutions and some vanishing relations add up to a positive multiple of the sharp gap. With few holes, some corners of the substituted arrays cannot be filled by any table. Their values vanish, and the certificates may add multiples of them. These are the orbital degree identities of [COLOR.md](proofs/COLOR.md). The largest coefficients have about 700 bits, which is why digits of 1024 bits are used. Lean computes each large power of two as a power of $2^{1024}$, because its kernel evaluates $2^k$ quickly only for $`k<2^{24}`$.
 
@@ -161,8 +161,8 @@ The files are `lean/Factor.lean`, `lean/UpDown.lean`, `lean/Volume.lean`, `lean/
 
 Several people proved cases of the conjecture in December 2026. We have not checked their proofs and do not use them.
 
-- [D. Gallardo Loya](https://github.com/jpbruneton/open_quantum_problems/issues/196) proves $K=3$ and $K=4$ for all even particle and orbital counts in Lean, and posted this first. Theorems 5 and 6 are a separate proof. That work also treats odd particle or orbital counts for $K\leq3$.
-- [X. Zhang and Z. Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2431) prove every even cut for up to 32 particles in every even dimension, and find the maximizers. This includes the even cuts in Theorems 7 to 11.
+- [D. Gallardo Loya](https://github.com/jpbruneton/open_quantum_problems/issues/196) proves $K=3$ and $K=4$ for all even particle and orbital counts in Lean. This was the first proof for $K=3$ at every size, and the first in Lean. Theorems 5 and 6 are a separate proof. That work also treats odd particle or orbital counts for $K\leq3$.
+- [X. Zhang and Z. Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/2431) were the first to prove $K=4$ for all even particle and orbital counts ([note](https://github.com/DelicateNorman/pc-90157/blob/bc4d9fa602a7c002111dcf5a1102b37c52a7b442/fourall.pdf) of 18 December 2026). They also prove every even cut for up to 32 particles in every even dimension, and find the maximizers. This includes the even cuts in Theorems 7 to 11.
 - [Z. Nie](https://github.com/GhoulRabbit/yang-pairing-fixed-order/tree/v1.0) proves the value for each fixed $K$ once $2n-K$ and $2m-2n$ exceed a constant that is not explicit.
 - [D. Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4248) proves $K=3$ when the bound is at least $3+\sqrt2$.
 

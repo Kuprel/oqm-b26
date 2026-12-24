@@ -7,8 +7,9 @@ import FourHoles
 /-!
 # All cases through 22 orbitals
 
-The nine new cases with 22 orbitals, each with its own certificate, and the
-exact maximum for every particle number and every cut through 22 orbitals.
+The nine new cases with 22 orbitals, and the exact maximum for every particle
+number and every cut through 22 orbitals. Two of the cases follow from the
+bounds for ten and twelve particles. The other seven have their own certificates.
 -/
 
 namespace B26.Color
