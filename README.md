@@ -27,7 +27,7 @@ These are proved in Lean and explained in [UNIFORM.md](proofs/UNIFORM.md), which
 
 Attainment holds for every $m$, $n$ and $K$ (`B26.Fock.slater_attained`). The bound at an odd $K$ implies the bound at $K+1$ (`B26.Fock.density_step`). So the sharp upper bound for odd $K\ge5$ is what remains in general.
 
-Every row of the first table is proved in Lean without hypotheses, as a sharp bound on $`\|R_xz\|^2`$, the quadratic form of the reduced density matrix of a state $z$ at a $K$-form $x$. Its maximum over unit $x$ is the largest eigenvalue. The [paper](paper.md#normalize-before-comparing-eigenvalues) explains this step, which is not in Lean. Two notes give second proofs that use exact Python checks. [TWENTYTWO.md](proofs/TWENTYTWO.md) treats 22 orbitals, and [FIVE.md](proofs/FIVE.md) treats ten and twelve particles.
+Every row of the first table is proved in Lean without hypotheses, as a sharp bound on $`\|R_xz\|^2`$, the quadratic form of the reduced density matrix of a state $z$ at a $K$-form $x$. [Reduced.lean](lean/Reduced.lean) defines the reduced density matrix, for mixed states as well, and proves that such a bound limits all its eigenvalues (`FermionBounds.eigenvalue_le`). It then states the results for the largest eigenvalue: `largest_twenty_two`, `largest_twelve`, `largest_four` and `largest_two_holes`. The [paper](paper.md#normalize-before-comparing-eigenvalues) explains this step. Two notes give second proofs that use exact Python checks. [TWENTYTWO.md](proofs/TWENTYTWO.md) treats 22 orbitals, and [FIVE.md](proofs/FIVE.md) treats ten and twelve particles.
 
 ## Files
 

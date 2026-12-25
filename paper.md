@@ -17,6 +17,12 @@ For a $K$-form $x$ let $`R_x`$ be the adjoint of the map $y\mapsto x\wedge y$. I
 ```
 Sharpness means that some nonzero $x,z$ attain equality. The optimizing pair can depend on the cut.
 
+The inequality bounds every eigenvalue, for mixed states too. Let $\rho$ be a positive matrix of trace one on the $2n$-particle determinants, and let its reduction have the entries $\mathrm{tr}(a_B^\dagger a_A\rho)$, where $a_A$ removes the orbitals in $A$. Write $\rho$ as a sum of terms $`|z_j\rangle\langle z_j|`$ with $`\sum_j\|z_j\|^2=1`$. If $x$ is an eigenvector with eigenvalue $\lambda$, then
+```math
+\lambda\|x\|^2=\sum_j\|R_x z_j\|^2\leq C(m,n,K)\|x\|^2.
+```
+Conversely, let $x,z$ attain equality with $\|z\|=1$. Then $x$ is a zero of the nonnegative quadratic form of $C(m,n,K)$ minus the reduction, so it is an eigenvector with eigenvalue $C(m,n,K)$. Lean proves both directions (`FermionBounds.eigenvalue_le`, `B26.Fock.mem_spectrum`) and the trace (`FermionBounds.trace_reduced`). So $C(m,n,K)$ is the largest eigenvalue over all states of $2n$ particles if $m\leq11$ (`FermionBounds.largest_twenty_two`), if $n\leq6$ (`largest_twelve`), if $m=n+1$ (`largest_two_holes`), and if $K\leq4$ or $2n-K\leq4$ (`largest_four`).
+
 ## Ranges proved
 
 **Theorem 1 (fourteen orbitals, `FermionBounds.sharp_through_fourteen`).** If $m\leq7$, the inequality holds with equality attainable for every admissible $n,K$.

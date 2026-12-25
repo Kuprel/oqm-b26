@@ -1,5 +1,6 @@
 import Fourteen
 import Eight
+import Reduced
 import SlaterWitness
 import ThreeSharp
 import Twenty
@@ -72,6 +73,24 @@ theorem even_yang_sqrt : type_of% @B26.Fock.even_yang_sqrt :=
 theorem even_mixed : type_of% @B26.Fock.even_mixed :=
   @B26.Fock.even_mixed
 
+theorem eigenvalue_le : type_of% @B26.Fock.eigenvalue_le :=
+  @B26.Fock.eigenvalue_le
+
+theorem trace_reduced : type_of% @B26.Fock.trace_reduced :=
+  @B26.Fock.trace_reduced
+
+theorem largest_four : type_of% @B26.Fock.largest_four :=
+  @B26.Fock.largest_four
+
+theorem largest_twelve : type_of% @B26.Fock.largest_twelve :=
+  @B26.Fock.largest_twelve
+
+theorem largest_two_holes : type_of% @B26.Fock.largest_two_holes :=
+  @B26.Fock.largest_two_holes
+
+theorem largest_twenty_two : type_of% @B26.Fock.largest_twenty_two :=
+  @B26.Fock.largest_twenty_two
+
 end FermionBounds
 
 #print axioms FermionBounds.three_sharp
@@ -93,3 +112,9 @@ end FermionBounds
 #print axioms FermionBounds.even_yang
 #print axioms FermionBounds.even_yang_sqrt
 #print axioms FermionBounds.even_mixed
+#print axioms FermionBounds.eigenvalue_le
+#print axioms FermionBounds.trace_reduced
+#print axioms FermionBounds.largest_four
+#print axioms FermionBounds.largest_twelve
+#print axioms FermionBounds.largest_two_holes
+#print axioms FermionBounds.largest_twenty_two
